@@ -219,6 +219,7 @@ class PSBridgeCore:
         state_dir: Path | None = None,
         level: Level = Level.READ,
         allow_roots: tuple[Path, ...] = (),
+        allow_interactive_grant: bool = False,
         clock: Any = time.monotonic,
     ) -> None:
         self.state_dir = (state_dir or default_state_dir()).expanduser().resolve()
@@ -230,6 +231,7 @@ class PSBridgeCore:
                 pass
         self.level = Level(level)
         self.allow_roots = tuple(p.expanduser().resolve() for p in allow_roots)
+        self.allow_interactive_grant = bool(allow_interactive_grant)
         self._clock = clock
         self.server_epoch = f"ps-{uuid.uuid4().hex[:12]}"
         self.jobs_file = self.state_dir / "jobs.json"
@@ -251,6 +253,17 @@ class PSBridgeCore:
     @property
     def writes_enabled(self) -> bool:
         return self.level != Level.READ and bool(self.allow_roots)
+
+    @property
+    def interactive_writes_enabled(self) -> bool:
+        """Desktop interactive mode allows non-destructive in-document layer writes.
+
+        Filesystem writes (export_document) and path-bound writes still strictly
+        require explicit allow_roots (either at startup or via authorize_root).
+        """
+        return self.level != Level.READ and (
+            bool(self.allow_roots) or self.allow_interactive_grant
+        )
 
     def _audit_event(self, event: str, detail: dict[str, Any]) -> None:
         # Never leak raw expected_token or base64 previews into audit records.
@@ -344,6 +357,8 @@ class PSBridgeCore:
                 "server_epoch": self.server_epoch,
                 "level": self.level.value,
                 "writes_enabled": self.writes_enabled,
+                "interactive_writes_enabled": self.interactive_writes_enabled,
+                "allow_interactive_grant": self.allow_interactive_grant,
                 "allow_roots": [str(p) for p in self.allow_roots],
                 "worker_online": online,
                 "active_instance_id": self._active_instance_id if online else None,
@@ -455,6 +470,40 @@ class PSBridgeCore:
         if not isinstance(body, dict):
             raise PSBridgeFailure("invalid_request", "请求体必须是 JSON 对象", 400)
         action = body.get("action")
+        if action == "authorize_root":
+            if not self.allow_interactive_grant:
+                raise PSBridgeFailure(
+                    "forbidden",
+                    "当前 Photoshop Bridge 未开启界面授权模式（需 --allow-interactive-grant）",
+                    403,
+                )
+            raw_root = body.get("root")
+            if (
+                not isinstance(raw_root, str)
+                or not raw_root.strip()
+                or len(raw_root) > 1024
+                or not os.path.isabs(raw_root)
+                or not os.path.isdir(raw_root)
+                or os.path.islink(raw_root)
+            ):
+                raise PSBridgeFailure("invalid_path", "授权目录无效或不存在", 400)
+            resolved = Path(raw_root).resolve()
+            if resolved == Path(resolved.anchor) or resolved == Path.home().resolve():
+                raise PSBridgeFailure(
+                    "invalid_path",
+                    "拒绝授权系统根目录或用户主目录，请授权具体的照片文件夹",
+                    400,
+                )
+            with self._cond:
+                updated = tuple(dict.fromkeys((*self.allow_roots, resolved)))
+                self.allow_roots = updated
+            self._audit_event("authorize_root", {"root": str(resolved)})
+            return {
+                "ok": True,
+                "code": "ok",
+                "root": str(resolved),
+                "allow_roots": [str(r) for r in updated],
+            }
         if not isinstance(action, str) or action not in ACTIONS:
             raise PSBridgeFailure("invalid_params", f"未知的 action: {action!r}", 400)
 
@@ -522,12 +571,17 @@ class PSBridgeCore:
                 # Still in-flight with identical intent: wait on existing event.
                 rec = existing
             else:
-                if is_write and not self.writes_enabled:
-                    raise PSBridgeFailure(
-                        "write_denied",
-                        "Photoshop Bridge 当前未授权写入（需 patch/full 与 --allow-root）",
-                        403,
+                if is_write:
+                    needs_disk_root = action == "export_document" or checked_path is not None
+                    permitted = (
+                        self.writes_enabled if needs_disk_root else self.interactive_writes_enabled
                     )
+                    if not permitted:
+                        raise PSBridgeFailure(
+                            "write_denied",
+                            "Photoshop Bridge 当前未授权写入（需 patch/full 与 --allow-root）",
+                            403,
+                        )
                 if not self._worker_online_locked():
                     raise PSBridgeFailure(
                         "bridge_unavailable",
@@ -888,10 +942,16 @@ def start_server(
     state_dir: Path | None = None,
     level: Level = Level.READ,
     allow_roots: tuple[Path, ...] = (),
+    allow_interactive_grant: bool = False,
 ) -> tuple[ThreadingHTTPServer, PSBridgeCore]:
     if not ipaddress.ip_address(host).is_loopback:
         raise ValueError(f"拒绝监听非本地回环地址: {host}")
-    core = PSBridgeCore(state_dir=state_dir, level=level, allow_roots=allow_roots)
+    core = PSBridgeCore(
+        state_dir=state_dir,
+        level=level,
+        allow_roots=allow_roots,
+        allow_interactive_grant=allow_interactive_grant,
+    )
     httpd = ThreadingHTTPServer((host, port), _make_handler(core))
     httpd.daemon_threads = True
     return httpd, core
@@ -985,6 +1045,36 @@ class PSBridgeClient:
         return data
 
 
+    async def authorize_root(self, root: str) -> dict[str, Any]:
+        """Request interactive directory authorization on a loopback PS bridge."""
+        try:
+            async with httpx.AsyncClient(
+                base_url=self.base_url,
+                timeout=httpx.Timeout(connect=5.0, write=5.0, pool=5.0, read=10.0),
+                trust_env=False,
+            ) as client:
+                response = await client.post(
+                    "/bridge/call",
+                    json={"action": "authorize_root", "root": root},
+                    headers={"X-Palantir-Client": "mcp"},
+                )
+        except httpx.HTTPError as exc:
+            return {
+                "ok": False,
+                "code": "bridge_unavailable",
+                "message": f"无法连接本地 Photoshop Bridge ({self.base_url}): {exc}",
+            }
+        try:
+            data = response.json()
+        except Exception:
+            return {
+                "ok": False,
+                "code": "bridge_invalid_response",
+                "message": f"Photoshop Bridge 返回非 JSON 响应 (HTTP {response.status_code})",
+            }
+        return data if isinstance(data, dict) else {"ok": False, "code": "bridge_invalid_response"}
+
+
 PS_BRIDGE_PORT_POOL: tuple[int, ...] = tuple(range(8770, 8780))
 
 
@@ -995,6 +1085,7 @@ def start_server_with_fallback(
     state_dir: Path | None = None,
     level: Level = Level.READ,
     allow_roots: tuple[Path, ...] = (),
+    allow_interactive_grant: bool = False,
     allow_fallback: bool = True,
 ) -> tuple[Any, Any, int]:
     """Start PS bridge on preferred_port, falling back across 8770..8779 on port conflict."""
@@ -1012,6 +1103,7 @@ def start_server_with_fallback(
                 state_dir=state_dir,
                 level=level,
                 allow_roots=allow_roots,
+                allow_interactive_grant=allow_interactive_grant,
             )
             return httpd, service, int(httpd.server_address[1])
         except OSError as exc:
@@ -1041,6 +1133,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--state-dir", type=Path, default=default_state_dir())
     parser.add_argument("--level", choices=list(Level), default="read")
     parser.add_argument("--allow-root", type=Path, action="append", default=[])
+    parser.add_argument(
+        "--allow-interactive-grant",
+        action="store_true",
+        default=False,
+        help="Allow desktop Studio UI to authorize photo folders and non-destructive layer writes",
+    )
     args = parser.parse_args(argv)
     httpd, _, _ = start_server_with_fallback(
         host=args.host,
@@ -1048,6 +1146,7 @@ def main(argv: list[str] | None = None) -> None:
         state_dir=args.state_dir,
         level=Level(args.level),
         allow_roots=tuple(args.allow_root),
+        allow_interactive_grant=args.allow_interactive_grant,
         allow_fallback=args.port_auto,
     )
     try:

@@ -747,3 +747,76 @@ async def test_mcp_server_photoshop_surface_and_roundtrip(
         worker.stop()
         httpd.shutdown()
         httpd.server_close()
+
+
+@pytest.mark.anyio
+async def test_ps_bridge_interactive_grant_and_export_sandbox(tmp_path: Path):
+    """Desktop --allow-interactive-grant allows in-document layer writes & safe folder grant."""
+    state_dir = tmp_path / "ps_interactive_state"
+    photos_dir = tmp_path / "photos"
+    photos_dir.mkdir()
+    doc_file = photos_dir / "AYF_5242.JPG"
+    doc_file.write_bytes(b"\xff\xd8\xff\xd9")
+
+    httpd, core = ps_bridge_server.start_server(
+        host="127.0.0.1",
+        port=0,
+        state_dir=state_dir,
+        level=Level.PATCH,
+        allow_roots=(),
+        allow_interactive_grant=True,
+    )
+    port = httpd.server_address[1]
+    srv_thread = threading.Thread(target=httpd.serve_forever, daemon=True)
+    srv_thread.start()
+    worker = _MockUXPWorker(f"http://127.0.0.1:{port}", instance_id="uxp-interactive")
+    worker.start()
+    client = ps_bridge_server.PSBridgeClient(port=port)
+    try:
+        health = core.health()
+        assert health["writes_enabled"] is False
+        assert health["interactive_writes_enabled"] is True
+        assert health["allow_interactive_grant"] is True
+
+        # 1. In-document adjustment layer write works without pre-configured disk allow_roots
+        r_doc = await client.call("doc_info")
+        tok = r_doc["result"]["expected_token"]
+        r_adj = await client.call(
+            "adjustment_create",
+            request_id="interactive-adj-1",
+            expected_token=tok,
+            ops={
+                "adjustment_type": "exposure",
+                "name": "Palantir Exposure",
+                "params": {"exposure": 0.25},
+            },
+        )
+        assert r_adj["ok"] is True
+        assert r_adj["result"]["readback_verified"] is True
+
+        # 2. Disk export_document still fails closed before authorize_root
+        r_doc2 = await client.call("doc_info")
+        tok2 = r_doc2["result"]["expected_token"]
+        r_exp_denied = await client.call(
+            "export_document",
+            request_id="interactive-exp-denied",
+            expected_token=tok2,
+            ops={"format": "jpeg", "output_path": str(photos_dir / "out.jpg")},
+        )
+        assert r_exp_denied["ok"] is False
+        assert r_exp_denied["code"] == "write_denied"
+
+        # 3. authorize_root rejects home/root directory and accepts real photo folder
+        r_home = await client.authorize_root(str(Path.home()))
+        assert r_home["ok"] is False
+        assert r_home["code"] == "invalid_path"
+
+        r_grant = await client.authorize_root(str(photos_dir))
+        assert r_grant["ok"] is True
+        assert str(photos_dir.resolve()) in r_grant["allow_roots"]
+        assert core.writes_enabled is True
+    finally:
+        worker.stop()
+        httpd.shutdown()
+        httpd.server_close()
+
