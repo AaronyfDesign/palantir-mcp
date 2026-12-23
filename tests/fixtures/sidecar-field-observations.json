@@ -1,0 +1,4344 @@
+{
+  "schema_version": 2,
+  "baseline": "3c79f9798cbe863eb30e072d15fa0dc1615b7880",
+  "provenance": "derived_field_shape_inventory_not_original_XMP_not_F4",
+  "evidence_root": "assistant/palantir-gui-prep",
+  "verdict_reference": "accept-t8b-d30-d31-20261125/evidence/t5-d31-verdict.md",
+  "sdk_reference": "accept-t8b-d30-d31-20261125/bridge-state/read/jobs/1f6a20f37c0be4170683b5e1ee82a3b3e0c7a3337d8b54be9db13edd2524d9b0.json",
+  "sdk_sha256": "62544419456e9ac5f5982224cda4ae657cb021d1703f3896e0776ab48380ed03",
+  "sources": {
+    "t5_113": {
+      "reference": "accept-20261115/photos/dest/自动导入的照片/AYF_2554.xmp",
+      "sha256": "05368365ce71e30da93b84448ce6a235e702a50d43281e8942908d6397713c1f",
+      "bytes": 10057,
+      "evidence": "observation_only_not_F4",
+      "fields": {
+        "AlreadyApplied": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "AutoLateralCA": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "AutoToneDigest": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "AutoToneDigestNoSat": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Blacks2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-50"
+        },
+        "BlueHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "BlueSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "CameraProfile": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "CameraProfileDigest": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Clarity2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeBlending": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ColorGradeGlobalHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeGlobalLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeGlobalSat": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeHighlightLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneSat": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeShadowLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorNoiseReduction": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "ColorNoiseReductionDetail": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ColorNoiseReductionSmoothness": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ColorVariance": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ColorVariance",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "decimal-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Contrast2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "15"
+        },
+        "DefringeGreenAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "DefringeGreenHueHi": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "60"
+        },
+        "DefringeGreenHueLo": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "40"
+        },
+        "DefringePurpleAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "DefringePurpleHueHi": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "70"
+        },
+        "DefringePurpleHueLo": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "30"
+        },
+        "Dehaze": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Exposure2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+0.24"
+        },
+        "GrainAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "GreenHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "GreenSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HDREditMode": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HasSettings": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "Highlights2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-62"
+        },
+        "HueAdjustmentAqua": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentBlue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentGreen": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentMagenta": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentOrange": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentPurple": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentRed": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentYellow": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LensManualDistortionAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LensProfileEnable": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Look": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Look",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Description",
+                "attributes": {
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}Amount": "decimal-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}Copyright": "opaque-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}Name": "opaque-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}SupportsAmount": "boolean-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}SupportsMonochrome": "boolean-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}SupportsOutputReferred": "boolean-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}UUID": "opaque-text"
+                },
+                "content": [
+                  {
+                    "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Group",
+                    "attributes": {},
+                    "content": [
+                      {
+                        "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                        "attributes": {},
+                        "content": [
+                          {
+                            "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                            "attributes": {
+                              "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                            },
+                            "content": [
+                              "opaque-text"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Parameters",
+                    "attributes": {},
+                    "content": [
+                      {
+                        "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Description",
+                        "attributes": {
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}CameraProfile": "opaque-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}ConvertToGrayscale": "boolean-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}LookTable": "opaque-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}ProcessVersion": "decimal-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}Version": "decimal-text"
+                        },
+                        "content": [
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Red",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Green",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Blue",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}PointColors",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ColorVariance",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "decimal-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "LuminanceAdjustmentAqua": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentBlue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentGreen": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentMagenta": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentOrange": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentPurple": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentRed": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentYellow": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceSmoothing": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "OverrideLookVignette": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "ParametricDarks": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ParametricHighlightSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "75"
+        },
+        "ParametricHighlights": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ParametricLights": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ParametricMidtoneSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ParametricShadowSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "ParametricShadows": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveAspect": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveHorizontal": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveRotate": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0.0"
+        },
+        "PerspectiveScale": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "100"
+        },
+        "PerspectiveUpright": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveVertical": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveX": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0.00"
+        },
+        "PerspectiveY": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0.00"
+        },
+        "PointColors": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}PointColors",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "PostCropVignetteAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ProcessVersion": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "15.4"
+        },
+        "RawFileName": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "RedHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "RedSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Saturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentAqua": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentBlue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentGreen": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentMagenta": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentOrange": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentPurple": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentRed": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentYellow": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ShadowTint": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Shadows2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+35"
+        },
+        "SharpenDetail": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "SharpenEdgeMasking": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SharpenRadius": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+1.0"
+        },
+        "Sharpness": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "40"
+        },
+        "SplitToningBalance": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningHighlightHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningHighlightSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningShadowHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningShadowSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Temperature": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "5450"
+        },
+        "Texture": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Tint": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+16"
+        },
+        "ToneCurveName2012": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "ToneCurvePV2012": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Blue": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Blue",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Green": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Green",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Red": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Red",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Version": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "18.4"
+        },
+        "Vibrance": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+15"
+        },
+        "VignetteAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "WhiteBalance": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Whites2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+37"
+        }
+      },
+      "non_crs_properties": [
+        "{http://cipa.jp/exif/1.0/}LensMake",
+        "{http://cipa.jp/exif/1.0/}LensModel",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}CameraProfile",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Clarity2012",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}ColorNoiseReduction",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}ColorNoiseReductionDetail",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}ColorNoiseReductionSmoothness",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Contrast2012",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Exposure2012",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Highlights2012",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}HueAdjustmentOrange",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}HueAdjustmentRed",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}HueAdjustmentYellow",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceAdjustmentOrange",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceAdjustmentRed",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceAdjustmentYellow",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceNoiseReductionContrast",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceNoiseReductionDetail",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceSmoothing",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Saturation",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SaturationAdjustmentOrange",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SaturationAdjustmentRed",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SaturationAdjustmentYellow",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Shadows2012",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SharpenDetail",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SharpenEdgeMasking",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SharpenRadius",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Sharpness",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Texture",
+        "{http://ns.adobe.com/exif/1.0/aux/}ImageNumber",
+        "{http://ns.adobe.com/exif/1.0/aux/}Lens",
+        "{http://ns.adobe.com/exif/1.0/aux/}LensInfo",
+        "{http://ns.adobe.com/exif/1.0/aux/}LensSerialNumber",
+        "{http://ns.adobe.com/exif/1.0/aux/}SerialNumber",
+        "{http://ns.adobe.com/exif/1.0/}ApertureValue",
+        "{http://ns.adobe.com/exif/1.0/}Contrast",
+        "{http://ns.adobe.com/exif/1.0/}CustomRendered",
+        "{http://ns.adobe.com/exif/1.0/}DateTimeOriginal",
+        "{http://ns.adobe.com/exif/1.0/}ExifVersion",
+        "{http://ns.adobe.com/exif/1.0/}ExposureBiasValue",
+        "{http://ns.adobe.com/exif/1.0/}ExposureMode",
+        "{http://ns.adobe.com/exif/1.0/}ExposureProgram",
+        "{http://ns.adobe.com/exif/1.0/}ExposureTime",
+        "{http://ns.adobe.com/exif/1.0/}FNumber",
+        "{http://ns.adobe.com/exif/1.0/}FileSource",
+        "{http://ns.adobe.com/exif/1.0/}Flash",
+        "{http://ns.adobe.com/exif/1.0/}FocalLength",
+        "{http://ns.adobe.com/exif/1.0/}FocalLengthIn35mmFilm",
+        "{http://ns.adobe.com/exif/1.0/}FocalPlaneResolutionUnit",
+        "{http://ns.adobe.com/exif/1.0/}FocalPlaneXResolution",
+        "{http://ns.adobe.com/exif/1.0/}FocalPlaneYResolution",
+        "{http://ns.adobe.com/exif/1.0/}GainControl",
+        "{http://ns.adobe.com/exif/1.0/}ISOSpeedRatings",
+        "{http://ns.adobe.com/exif/1.0/}LensMake",
+        "{http://ns.adobe.com/exif/1.0/}LightSource",
+        "{http://ns.adobe.com/exif/1.0/}MeteringMode",
+        "{http://ns.adobe.com/exif/1.0/}PixelXDimension",
+        "{http://ns.adobe.com/exif/1.0/}PixelYDimension",
+        "{http://ns.adobe.com/exif/1.0/}RecommendedExposureIndex",
+        "{http://ns.adobe.com/exif/1.0/}Saturation",
+        "{http://ns.adobe.com/exif/1.0/}SceneCaptureType",
+        "{http://ns.adobe.com/exif/1.0/}SceneType",
+        "{http://ns.adobe.com/exif/1.0/}SensingMethod",
+        "{http://ns.adobe.com/exif/1.0/}SensitivityType",
+        "{http://ns.adobe.com/exif/1.0/}Sharpness",
+        "{http://ns.adobe.com/exif/1.0/}ShutterSpeedValue",
+        "{http://ns.adobe.com/exif/1.0/}SubjectDistanceRange",
+        "{http://ns.adobe.com/exif/1.0/}WhiteBalance",
+        "{http://ns.adobe.com/photoshop/1.0/}DateCreated",
+        "{http://ns.adobe.com/photoshop/1.0/}EmbeddedXMPDigest",
+        "{http://ns.adobe.com/photoshop/1.0/}SidecarForExtension",
+        "{http://ns.adobe.com/tiff/1.0/}ImageLength",
+        "{http://ns.adobe.com/tiff/1.0/}ImageWidth",
+        "{http://ns.adobe.com/tiff/1.0/}Make",
+        "{http://ns.adobe.com/tiff/1.0/}Model",
+        "{http://ns.adobe.com/tiff/1.0/}Orientation",
+        "{http://ns.adobe.com/xap/1.0/mm/}DocumentID",
+        "{http://ns.adobe.com/xap/1.0/mm/}History",
+        "{http://ns.adobe.com/xap/1.0/mm/}InstanceID",
+        "{http://ns.adobe.com/xap/1.0/mm/}OriginalDocumentID",
+        "{http://ns.adobe.com/xap/1.0/mm/}PreservedFileName",
+        "{http://ns.adobe.com/xap/1.0/}CreateDate",
+        "{http://ns.adobe.com/xap/1.0/}CreatorTool",
+        "{http://ns.adobe.com/xap/1.0/}MetadataDate",
+        "{http://ns.adobe.com/xap/1.0/}ModifyDate",
+        "{http://ns.adobe.com/xmp/1.0/DynamicMedia/}pick",
+        "{http://purl.org/dc/elements/1.1/}creator",
+        "{http://purl.org/dc/elements/1.1/}format",
+        "{http://purl.org/dc/elements/1.1/}rights"
+      ],
+      "envelope_shape": [
+        {
+          "tag": "{adobe:ns:meta/}xmpmeta",
+          "attributes": {
+            "{adobe:ns:meta/}xmptk": "opaque-text"
+          }
+        },
+        {
+          "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF",
+          "attributes": {}
+        }
+      ],
+      "subject_attributes_shape": [
+        {
+          "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about": "empty-text"
+        }
+      ],
+      "sdk_types": {
+        "AutoBrightness": "bool",
+        "AutoContrast": "bool",
+        "AutoExposure": "bool",
+        "AutoLateralCA": "int",
+        "AutoShadows": "bool",
+        "Blacks2012": "int",
+        "BlueHue": "int",
+        "BlueSaturation": "int",
+        "CameraProfile": "str",
+        "ChromaticAberrationB": "int",
+        "ChromaticAberrationR": "int",
+        "Clarity": "int",
+        "Clarity2012": "int",
+        "ColorGradeBlending": "int",
+        "ColorGradeGlobalHue": "int",
+        "ColorGradeGlobalLum": "int",
+        "ColorGradeGlobalSat": "int",
+        "ColorGradeHighlightLum": "int",
+        "ColorGradeMidtoneHue": "int",
+        "ColorGradeMidtoneLum": "int",
+        "ColorGradeMidtoneSat": "int",
+        "ColorGradeShadowLum": "int",
+        "ColorNoiseReduction": "int",
+        "ColorNoiseReductionDetail": "int",
+        "ColorNoiseReductionSmoothness": "int",
+        "Contrast2012": "int",
+        "ConvertToGrayscale": "bool",
+        "CropAngle": "int",
+        "CropBottom": "int",
+        "CropConstrainToUnitSquare": "int",
+        "CropConstrainToWarp": "int",
+        "CropLeft": "int",
+        "CropRight": "int",
+        "CropTop": "int",
+        "CurveRefineSaturation": "int",
+        "Defringe": "int",
+        "DefringeGreenAmount": "int",
+        "DefringeGreenHueHi": "int",
+        "DefringeGreenHueLo": "int",
+        "DefringePurpleAmount": "int",
+        "DefringePurpleHueHi": "int",
+        "DefringePurpleHueLo": "int",
+        "Dehaze": "int",
+        "EnableCalibration": "bool",
+        "EnableColorAdjustments": "bool",
+        "EnableDetail": "bool",
+        "EnableDistractionRemoval": "bool",
+        "EnableEffects": "bool",
+        "EnableGrayscaleMix": "bool",
+        "EnableLensCorrections": "bool",
+        "EnableMaskGroupBasedCorrections": "bool",
+        "EnableRedEye": "bool",
+        "EnableRetouch": "bool",
+        "EnableSplitToning": "bool",
+        "EnableToneCurve": "bool",
+        "EnableTransform": "bool",
+        "Exposure2012": "float",
+        "FillLight": "int",
+        "FilterList": "dict",
+        "GrainAmount": "int",
+        "GrainFrequency": "int",
+        "GrainSize": "int",
+        "GreenHue": "int",
+        "GreenSaturation": "int",
+        "HDREditMode": "int",
+        "HDRMaxValue": "float",
+        "HighlightRecovery": "int",
+        "Highlights2012": "int",
+        "HueAdjustmentAqua": "int",
+        "HueAdjustmentBlue": "int",
+        "HueAdjustmentGreen": "int",
+        "HueAdjustmentMagenta": "int",
+        "HueAdjustmentOrange": "int",
+        "HueAdjustmentPurple": "int",
+        "HueAdjustmentRed": "int",
+        "HueAdjustmentYellow": "int",
+        "LensBlur": "dict",
+        "LensManualDistortionAmount": "int",
+        "LensProfileEnable": "int",
+        "LensProfileSetup": "str",
+        "Look": "dict",
+        "LuminanceAdjustmentAqua": "int",
+        "LuminanceAdjustmentBlue": "int",
+        "LuminanceAdjustmentGreen": "int",
+        "LuminanceAdjustmentMagenta": "int",
+        "LuminanceAdjustmentOrange": "int",
+        "LuminanceAdjustmentPurple": "int",
+        "LuminanceAdjustmentRed": "int",
+        "LuminanceAdjustmentYellow": "int",
+        "LuminanceNoiseReductionContrast": "int",
+        "LuminanceNoiseReductionDetail": "int",
+        "LuminanceSmoothing": "int",
+        "ParametricDarks": "int",
+        "ParametricHighlightSplit": "int",
+        "ParametricHighlights": "int",
+        "ParametricLights": "int",
+        "ParametricMidtoneSplit": "int",
+        "ParametricShadowSplit": "int",
+        "ParametricShadows": "int",
+        "PerspectiveAspect": "int",
+        "PerspectiveHorizontal": "int",
+        "PerspectiveRotate": "int",
+        "PerspectiveScale": "int",
+        "PerspectiveUpright": "int",
+        "PerspectiveVertical": "int",
+        "PerspectiveX": "int",
+        "PerspectiveY": "int",
+        "PointColors": "dict",
+        "PostCropVignetteAmount": "int",
+        "PostCropVignetteFeather": "int",
+        "PostCropVignetteHighlightContrast": "int",
+        "PostCropVignetteMidpoint": "int",
+        "PostCropVignetteRoundness": "int",
+        "PostCropVignetteStyle": "int",
+        "ProcessVersion": "str",
+        "RedEyeInfo": "dict",
+        "RedHue": "int",
+        "RedSaturation": "int",
+        "SDRBlend": "int",
+        "SDRBrightness": "int",
+        "SDRClarity": "int",
+        "SDRContrast": "int",
+        "SDRHighlights": "int",
+        "SDRShadows": "int",
+        "SDRWhites": "int",
+        "Saturation": "int",
+        "SaturationAdjustmentAqua": "int",
+        "SaturationAdjustmentBlue": "int",
+        "SaturationAdjustmentGreen": "int",
+        "SaturationAdjustmentMagenta": "int",
+        "SaturationAdjustmentOrange": "int",
+        "SaturationAdjustmentPurple": "int",
+        "SaturationAdjustmentRed": "int",
+        "SaturationAdjustmentYellow": "int",
+        "ShadowTint": "int",
+        "Shadows2012": "int",
+        "SharpenDetail": "int",
+        "SharpenEdgeMasking": "int",
+        "SharpenRadius": "int",
+        "Sharpness": "int",
+        "SplitToningBalance": "int",
+        "SplitToningHighlightHue": "int",
+        "SplitToningHighlightSaturation": "int",
+        "SplitToningShadowHue": "int",
+        "SplitToningShadowSaturation": "int",
+        "Temperature": "int",
+        "Texture": "int",
+        "Tint": "int",
+        "ToneCurveName2012": "str",
+        "ToneCurvePV2012": "list",
+        "ToneCurvePV2012Blue": "list",
+        "ToneCurvePV2012Green": "list",
+        "ToneCurvePV2012Red": "list",
+        "UprightCenterMode": "int",
+        "UprightCenterNormX": "float",
+        "UprightCenterNormY": "float",
+        "UprightFocalLength35mm": "int",
+        "UprightFocalMode": "int",
+        "UprightFourSegmentsCount": "int",
+        "UprightPreview": "bool",
+        "UprightTransformCount": "int",
+        "UprightVersion": "int",
+        "Vibrance": "int",
+        "VignetteAmount": "int",
+        "VignetteMidpoint": "int",
+        "WhiteBalance": "str",
+        "Whites2012": "int",
+        "orientation": "str"
+      }
+    },
+    "lr15_117": {
+      "reference": "accept-20261115/photos/dest/自动导入的照片/AYF_0664.xmp",
+      "sha256": "15d18349225ac7dad92749b607c4aa3621e52cb42aa9955568077149d99fbce2",
+      "bytes": 12554,
+      "evidence": "observation_only_not_F4",
+      "fields": {
+        "AlreadyApplied": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "AutoLateralCA": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Blacks2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "BlueHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "BlueSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "CameraProfile": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "CameraProfileDigest": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Clarity2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeBlending": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ColorGradeGlobalHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeGlobalLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeGlobalSat": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeHighlightLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneSat": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeShadowLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorNoiseReduction": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "ColorNoiseReductionDetail": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ColorNoiseReductionSmoothness": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ColorVariance": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ColorVariance",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "decimal-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Contrast2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "DefringeGreenAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "DefringeGreenHueHi": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "60"
+        },
+        "DefringeGreenHueLo": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "40"
+        },
+        "DefringePurpleAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "DefringePurpleHueHi": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "70"
+        },
+        "DefringePurpleHueLo": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "30"
+        },
+        "Dehaze": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Exposure2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "1.5"
+        },
+        "GrainAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "GreenHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "GreenSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HDREditMode": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HasSettings": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "Highlights2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentAqua": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentBlue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentGreen": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentMagenta": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentOrange": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentPurple": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentRed": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentYellow": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LensManualDistortionAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LensProfileDigest": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "LensProfileDistortionScale": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "100"
+        },
+        "LensProfileEnable": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "1"
+        },
+        "LensProfileIsEmbedded": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "LensProfileName": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "LensProfileSetup": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "LensProfileVignettingScale": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "100"
+        },
+        "Look": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Look",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Description",
+                "attributes": {
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}Amount": "decimal-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}Copyright": "opaque-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}Name": "opaque-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}SupportsAmount": "boolean-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}SupportsMonochrome": "boolean-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}SupportsOutputReferred": "boolean-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}UUID": "opaque-text"
+                },
+                "content": [
+                  {
+                    "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Group",
+                    "attributes": {},
+                    "content": [
+                      {
+                        "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                        "attributes": {},
+                        "content": [
+                          {
+                            "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                            "attributes": {
+                              "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                            },
+                            "content": [
+                              "opaque-text"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Parameters",
+                    "attributes": {},
+                    "content": [
+                      {
+                        "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Description",
+                        "attributes": {
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}CameraProfile": "opaque-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}ConvertToGrayscale": "boolean-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}LookTable": "opaque-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}ProcessVersion": "decimal-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}Version": "decimal-text"
+                        },
+                        "content": [
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Red",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Green",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Blue",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "LuminanceAdjustmentAqua": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentBlue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentGreen": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentMagenta": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentOrange": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentPurple": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentRed": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentYellow": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceSmoothing": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "OverrideLookVignette": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "ParametricDarks": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ParametricHighlightSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "75"
+        },
+        "ParametricHighlights": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ParametricLights": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ParametricMidtoneSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ParametricShadowSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "ParametricShadows": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveAspect": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveHorizontal": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveRotate": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0.0"
+        },
+        "PerspectiveScale": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "100"
+        },
+        "PerspectiveUpright": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveVertical": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveX": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0.00"
+        },
+        "PerspectiveY": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0.00"
+        },
+        "PointColors": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}PointColors",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "PostCropVignetteAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ProcessVersion": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "15.4"
+        },
+        "RawFileName": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "RedHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "RedSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Saturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentAqua": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentBlue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentGreen": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentMagenta": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentOrange": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentPurple": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentRed": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentYellow": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ShadowTint": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Shadows2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SharpenDetail": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "SharpenEdgeMasking": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SharpenRadius": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+1.0"
+        },
+        "Sharpness": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "40"
+        },
+        "SplitToningBalance": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningHighlightHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningHighlightSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningShadowHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningShadowSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Temperature": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "6200"
+        },
+        "Texture": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Tint": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+22"
+        },
+        "ToneCurveName2012": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "ToneCurvePV2012": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Blue": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Blue",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Green": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Green",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Red": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Red",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Version": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "18.4"
+        },
+        "Vibrance": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "VignetteAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "WhiteBalance": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Whites2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        }
+      },
+      "non_crs_properties": [
+        "{http://cipa.jp/exif/1.0/}LensModel",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}CameraProfile",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Clarity2012",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}ColorNoiseReduction",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}ColorNoiseReductionDetail",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}ColorNoiseReductionSmoothness",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Contrast2012",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Exposure2012",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Highlights2012",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}HueAdjustmentOrange",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}HueAdjustmentRed",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}HueAdjustmentYellow",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LensProfileEnable",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceAdjustmentOrange",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceAdjustmentRed",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceAdjustmentYellow",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceNoiseReductionContrast",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceNoiseReductionDetail",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}LuminanceSmoothing",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Saturation",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SaturationAdjustmentOrange",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SaturationAdjustmentRed",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SaturationAdjustmentYellow",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Shadows2012",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SharpenDetail",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SharpenEdgeMasking",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}SharpenRadius",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Sharpness",
+        "{http://ns.adobe.com/camera-raw-defaults/1.0/}Texture",
+        "{http://ns.adobe.com/exif/1.0/aux/}ApproximateFocusDistance",
+        "{http://ns.adobe.com/exif/1.0/aux/}ImageNumber",
+        "{http://ns.adobe.com/exif/1.0/aux/}Lens",
+        "{http://ns.adobe.com/exif/1.0/aux/}LensID",
+        "{http://ns.adobe.com/exif/1.0/aux/}LensInfo",
+        "{http://ns.adobe.com/exif/1.0/aux/}SerialNumber",
+        "{http://ns.adobe.com/exif/1.0/}ApertureValue",
+        "{http://ns.adobe.com/exif/1.0/}Contrast",
+        "{http://ns.adobe.com/exif/1.0/}CustomRendered",
+        "{http://ns.adobe.com/exif/1.0/}DateTimeOriginal",
+        "{http://ns.adobe.com/exif/1.0/}ExifVersion",
+        "{http://ns.adobe.com/exif/1.0/}ExposureBiasValue",
+        "{http://ns.adobe.com/exif/1.0/}ExposureMode",
+        "{http://ns.adobe.com/exif/1.0/}ExposureProgram",
+        "{http://ns.adobe.com/exif/1.0/}ExposureTime",
+        "{http://ns.adobe.com/exif/1.0/}FNumber",
+        "{http://ns.adobe.com/exif/1.0/}FileSource",
+        "{http://ns.adobe.com/exif/1.0/}Flash",
+        "{http://ns.adobe.com/exif/1.0/}FocalLength",
+        "{http://ns.adobe.com/exif/1.0/}FocalLengthIn35mmFilm",
+        "{http://ns.adobe.com/exif/1.0/}FocalPlaneResolutionUnit",
+        "{http://ns.adobe.com/exif/1.0/}FocalPlaneXResolution",
+        "{http://ns.adobe.com/exif/1.0/}FocalPlaneYResolution",
+        "{http://ns.adobe.com/exif/1.0/}GainControl",
+        "{http://ns.adobe.com/exif/1.0/}ISOSpeedRatings",
+        "{http://ns.adobe.com/exif/1.0/}LightSource",
+        "{http://ns.adobe.com/exif/1.0/}MeteringMode",
+        "{http://ns.adobe.com/exif/1.0/}PixelXDimension",
+        "{http://ns.adobe.com/exif/1.0/}PixelYDimension",
+        "{http://ns.adobe.com/exif/1.0/}RecommendedExposureIndex",
+        "{http://ns.adobe.com/exif/1.0/}Saturation",
+        "{http://ns.adobe.com/exif/1.0/}SceneCaptureType",
+        "{http://ns.adobe.com/exif/1.0/}SceneType",
+        "{http://ns.adobe.com/exif/1.0/}SensingMethod",
+        "{http://ns.adobe.com/exif/1.0/}SensitivityType",
+        "{http://ns.adobe.com/exif/1.0/}Sharpness",
+        "{http://ns.adobe.com/exif/1.0/}ShutterSpeedValue",
+        "{http://ns.adobe.com/exif/1.0/}SubjectDistanceRange",
+        "{http://ns.adobe.com/exif/1.0/}WhiteBalance",
+        "{http://ns.adobe.com/photoshop/1.0/}CameraProfiles",
+        "{http://ns.adobe.com/photoshop/1.0/}DateCreated",
+        "{http://ns.adobe.com/photoshop/1.0/}EmbeddedXMPDigest",
+        "{http://ns.adobe.com/photoshop/1.0/}SidecarForExtension",
+        "{http://ns.adobe.com/tiff/1.0/}ImageLength",
+        "{http://ns.adobe.com/tiff/1.0/}ImageWidth",
+        "{http://ns.adobe.com/tiff/1.0/}Make",
+        "{http://ns.adobe.com/tiff/1.0/}Model",
+        "{http://ns.adobe.com/tiff/1.0/}Orientation",
+        "{http://ns.adobe.com/xap/1.0/mm/}DocumentID",
+        "{http://ns.adobe.com/xap/1.0/mm/}History",
+        "{http://ns.adobe.com/xap/1.0/mm/}InstanceID",
+        "{http://ns.adobe.com/xap/1.0/mm/}OriginalDocumentID",
+        "{http://ns.adobe.com/xap/1.0/mm/}PreservedFileName",
+        "{http://ns.adobe.com/xap/1.0/}CreateDate",
+        "{http://ns.adobe.com/xap/1.0/}CreatorTool",
+        "{http://ns.adobe.com/xap/1.0/}MetadataDate",
+        "{http://ns.adobe.com/xap/1.0/}ModifyDate",
+        "{http://ns.adobe.com/xmp/1.0/DynamicMedia/}pick",
+        "{http://purl.org/dc/elements/1.1/}creator",
+        "{http://purl.org/dc/elements/1.1/}format",
+        "{http://purl.org/dc/elements/1.1/}rights"
+      ],
+      "envelope_shape": [
+        {
+          "tag": "{adobe:ns:meta/}xmpmeta",
+          "attributes": {
+            "{adobe:ns:meta/}xmptk": "opaque-text"
+          }
+        },
+        {
+          "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF",
+          "attributes": {}
+        }
+      ],
+      "subject_attributes_shape": [
+        {
+          "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about": "empty-text"
+        }
+      ],
+      "sdk_types": {}
+    },
+    "synthetic-lr15-rich-crs": {
+      "reference": "tests/fixtures/synthetic-lr15-rich-crs.xmp",
+      "sha256": "8950d3e848f34327fc358f6cae59275f11f47e7603159c7f8555c562b687fd29",
+      "bytes": 3476,
+      "evidence": "synthetic_not_F4",
+      "fields": {
+        "Blacks2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Clarity2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "5"
+        },
+        "ColorVariance": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ColorVariance",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "decimal-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Contrast2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Exposure2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+0.00"
+        },
+        "Highlights2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-2"
+        },
+        "Look": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Look",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Description",
+                "attributes": {
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}Amount": "decimal-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}Copyright": "opaque-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}Name": "opaque-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}SupportsAmount": "boolean-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}SupportsMonochrome": "boolean-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}SupportsOutputReferred": "boolean-text",
+                  "{http://ns.adobe.com/camera-raw-settings/1.0/}UUID": "opaque-text"
+                },
+                "content": [
+                  {
+                    "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Group",
+                    "attributes": {},
+                    "content": [
+                      {
+                        "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                        "attributes": {},
+                        "content": [
+                          {
+                            "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                            "attributes": {
+                              "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                            },
+                            "content": [
+                              "opaque-text"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Parameters",
+                    "attributes": {},
+                    "content": [
+                      {
+                        "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Description",
+                        "attributes": {
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}CameraProfile": "opaque-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}ConvertToGrayscale": "boolean-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}LookTable": "opaque-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}ProcessVersion": "decimal-text",
+                          "{http://ns.adobe.com/camera-raw-settings/1.0/}Version": "decimal-text"
+                        },
+                        "content": [
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Red",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Green",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          },
+                          {
+                            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Blue",
+                            "attributes": {},
+                            "content": [
+                              {
+                                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                                "attributes": {},
+                                "content": [
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  },
+                                  {
+                                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                                    "attributes": {},
+                                    "content": [
+                                      "opaque-text"
+                                    ]
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "PerspectiveAspect": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveHorizontal": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveRotate": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0.0"
+        },
+        "PerspectiveScale": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "100"
+        },
+        "PerspectiveUpright": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveVertical": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PerspectiveX": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+0.00"
+        },
+        "PerspectiveY": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-0.00"
+        },
+        "PointColors": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}PointColors",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ProcessVersion": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "15.4"
+        },
+        "Saturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Shadows2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "3"
+        },
+        "Sharpness": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "40"
+        },
+        "Temperature": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "5500"
+        },
+        "Texture": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Tint": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+10"
+        },
+        "ToneCurveName2012": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "ToneCurvePV2012": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Blue": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Blue",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Green": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Green",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Red": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Red",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Vibrance": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "WhiteBalance": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Whites2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        }
+      },
+      "non_crs_properties": [],
+      "envelope_shape": [
+        {
+          "tag": "{adobe:ns:meta/}xmpmeta",
+          "attributes": {}
+        },
+        {
+          "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF",
+          "attributes": {}
+        }
+      ],
+      "subject_attributes_shape": [
+        {
+          "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about": "empty-text"
+        }
+      ],
+      "sdk_types": {}
+    },
+    "preset-1": {
+      "reference": "tests/fixtures/preset-1.xmp",
+      "sha256": "cab9b1df34440e85af0b2e3043d053526be4954d4b75153c952934665fe3521e",
+      "bytes": 4191,
+      "evidence": "preset_not_sidecar_not_F4",
+      "fields": {
+        "AutoLateralCA": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Blacks2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+80"
+        },
+        "BlueHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "BlueSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "CameraModelRestriction": {
+          "form": "attribute",
+          "shape": "empty-text"
+        },
+        "CameraProfile": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "CameraProfileDigest": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Clarity2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Cluster": {
+          "form": "attribute",
+          "shape": "empty-text"
+        },
+        "ColorGradeBlending": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ColorGradeGlobalHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeGlobalLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeGlobalSat": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeHighlightLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneSat": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeShadowLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorNoiseReduction": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "ColorNoiseReductionDetail": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ColorNoiseReductionSmoothness": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ContactInfo": {
+          "form": "attribute",
+          "shape": "empty-text"
+        },
+        "Contrast2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-92"
+        },
+        "ConvertToGrayscale": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "Copyright": {
+          "form": "attribute",
+          "shape": "empty-text"
+        },
+        "Dehaze": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Description": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Description",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {
+                      "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                    },
+                    "content": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Exposure2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+0.73"
+        },
+        "GrainAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "71"
+        },
+        "GrainFrequency": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "32"
+        },
+        "GrainSize": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "18"
+        },
+        "GrayMixerAqua": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-20"
+        },
+        "GrayMixerBlue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+5"
+        },
+        "GrayMixerGreen": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-20"
+        },
+        "GrayMixerMagenta": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+15"
+        },
+        "GrayMixerOrange": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-6"
+        },
+        "GrayMixerPurple": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+25"
+        },
+        "GrayMixerRed": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+10"
+        },
+        "GrayMixerYellow": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-15"
+        },
+        "GreenHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "GreenSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Group": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Group",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {
+                      "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                    },
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "HasSettings": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "Highlights2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-24"
+        },
+        "IncrementalTemperature": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+9"
+        },
+        "IncrementalTint": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-11"
+        },
+        "LensProfileEnable": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceNoiseReductionContrast": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceNoiseReductionDetail": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "LuminanceSmoothing": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "5"
+        },
+        "Name": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Name",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {
+                      "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                    },
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "OverrideLookVignette": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "ParametricDarks": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-70"
+        },
+        "ParametricHighlightSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "75"
+        },
+        "ParametricHighlights": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-15"
+        },
+        "ParametricLights": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+60"
+        },
+        "ParametricMidtoneSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "53"
+        },
+        "ParametricShadowSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "22"
+        },
+        "ParametricShadows": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-20"
+        },
+        "PostCropVignetteAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PostCropVignetteFeather": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PostCropVignetteMidpoint": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PresetType": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "ProcessVersion": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "15.4"
+        },
+        "RedHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "RedSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "RequiresRGBTables": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "Saturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+9"
+        },
+        "ShadowTint": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Shadows2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+15"
+        },
+        "SharpenDetail": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "SharpenEdgeMasking": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SharpenRadius": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+1.0"
+        },
+        "Sharpness": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "ShortName": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ShortName",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {
+                      "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                    },
+                    "content": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "SortName": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}SortName",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {
+                      "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                    },
+                    "content": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "SplitToningBalance": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningHighlightHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningHighlightSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningShadowHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SplitToningShadowSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SupportsAmount": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsAmount2": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsColor": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsHighDynamicRange": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsMonochrome": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsNormalDynamicRange": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsOutputReferred": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsSceneReferred": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "Texture": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+5"
+        },
+        "ToneCurveName2012": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "ToneCurvePV2012": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Blue": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Blue",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Green": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Green",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Red": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Red",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "UUID": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Version": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "15.5"
+        },
+        "Vibrance": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+20"
+        },
+        "WhiteBalance": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Whites2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+12"
+        }
+      },
+      "non_crs_properties": [],
+      "envelope_shape": [
+        {
+          "tag": "{adobe:ns:meta/}xmpmeta",
+          "attributes": {
+            "{adobe:ns:meta/}xmptk": "opaque-text"
+          }
+        },
+        {
+          "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF",
+          "attributes": {}
+        }
+      ],
+      "subject_attributes_shape": [
+        {
+          "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about": "empty-text"
+        }
+      ],
+      "sdk_types": {}
+    },
+    "preset-2": {
+      "reference": "tests/fixtures/preset-2.xmp",
+      "sha256": "8b7510d3f4ac4309ead546666ad287e6a0958160e0384a0e135f87d4a8897cd0",
+      "bytes": 5664,
+      "evidence": "preset_not_sidecar_not_F4",
+      "fields": {
+        "AutoLateralCA": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Blacks2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+30"
+        },
+        "BlueHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-10"
+        },
+        "BlueSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+20"
+        },
+        "CameraModelRestriction": {
+          "form": "attribute",
+          "shape": "empty-text"
+        },
+        "CameraProfile": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "CameraProfileDigest": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Clarity2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+7"
+        },
+        "Cluster": {
+          "form": "attribute",
+          "shape": "empty-text"
+        },
+        "ColorGradeBlending": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "100"
+        },
+        "ColorGradeGlobalHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeGlobalLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeGlobalSat": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeHighlightLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeMidtoneSat": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorGradeShadowLum": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ColorNoiseReduction": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "ColorNoiseReductionDetail": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ColorNoiseReductionSmoothness": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "50"
+        },
+        "ContactInfo": {
+          "form": "attribute",
+          "shape": "empty-text"
+        },
+        "Contrast2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+9"
+        },
+        "ConvertToGrayscale": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "Copyright": {
+          "form": "attribute",
+          "shape": "empty-text"
+        },
+        "CurveRefineSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "100"
+        },
+        "DefringeGreenAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "DefringeGreenHueHi": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "60"
+        },
+        "DefringeGreenHueLo": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "40"
+        },
+        "DefringePurpleAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "DefringePurpleHueHi": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "70"
+        },
+        "DefringePurpleHueLo": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "30"
+        },
+        "Dehaze": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Description": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Description",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {
+                      "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                    },
+                    "content": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "Exposure2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+0.01"
+        },
+        "GrainAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "35"
+        },
+        "GrainFrequency": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "48"
+        },
+        "GrainSize": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "27"
+        },
+        "GreenHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+20"
+        },
+        "GreenSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-15"
+        },
+        "Group": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Group",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {
+                      "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                    },
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "HDREditMode": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HasSettings": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "Highlights2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-22"
+        },
+        "HueAdjustmentAqua": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+15"
+        },
+        "HueAdjustmentBlue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+5"
+        },
+        "HueAdjustmentGreen": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+5"
+        },
+        "HueAdjustmentMagenta": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentOrange": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+10"
+        },
+        "HueAdjustmentPurple": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "HueAdjustmentRed": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-5"
+        },
+        "HueAdjustmentYellow": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-8"
+        },
+        "IncrementalTemperature": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "IncrementalTint": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LensProfileEnable": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "LuminanceAdjustmentAqua": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-10"
+        },
+        "LuminanceAdjustmentBlue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-15"
+        },
+        "LuminanceAdjustmentGreen": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-10"
+        },
+        "LuminanceAdjustmentMagenta": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-15"
+        },
+        "LuminanceAdjustmentOrange": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-12"
+        },
+        "LuminanceAdjustmentPurple": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+5"
+        },
+        "LuminanceAdjustmentRed": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-30"
+        },
+        "LuminanceAdjustmentYellow": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-20"
+        },
+        "LuminanceSmoothing": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "Name": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}Name",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {
+                      "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                    },
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "OverrideLookVignette": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "ParametricDarks": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ParametricHighlightSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "75"
+        },
+        "ParametricHighlights": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ParametricLights": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ParametricMidtoneSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "60"
+        },
+        "ParametricShadowSplit": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "14"
+        },
+        "ParametricShadows": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PointColors": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}PointColors",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "PostCropVignetteAmount": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "PresetType": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "ProcessVersion": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "15.4"
+        },
+        "RedHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+5"
+        },
+        "RedSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "RequiresRGBTables": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "Saturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+5"
+        },
+        "SaturationAdjustmentAqua": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-10"
+        },
+        "SaturationAdjustmentBlue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-10"
+        },
+        "SaturationAdjustmentGreen": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentMagenta": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-20"
+        },
+        "SaturationAdjustmentOrange": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SaturationAdjustmentPurple": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-20"
+        },
+        "SaturationAdjustmentRed": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-15"
+        },
+        "SaturationAdjustmentYellow": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "ShadowTint": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+10"
+        },
+        "Shadows2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+22"
+        },
+        "SharpenDetail": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "25"
+        },
+        "SharpenEdgeMasking": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "0"
+        },
+        "SharpenRadius": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+1.2"
+        },
+        "Sharpness": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "42"
+        },
+        "ShortName": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ShortName",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {
+                      "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                    },
+                    "content": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "SortName": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}SortName",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Alt",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {
+                      "{http://www.w3.org/XML/1998/namespace}lang": "opaque-text"
+                    },
+                    "content": []
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "SplitToningBalance": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+60"
+        },
+        "SplitToningHighlightHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "180"
+        },
+        "SplitToningHighlightSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "3"
+        },
+        "SplitToningShadowHue": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "31"
+        },
+        "SplitToningShadowSaturation": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "5"
+        },
+        "SupportsAmount": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsAmount2": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsColor": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsHighDynamicRange": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsMonochrome": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsNormalDynamicRange": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsOutputReferred": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "SupportsSceneReferred": {
+          "form": "attribute",
+          "shape": "boolean-text"
+        },
+        "Texture": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+10"
+        },
+        "ToneCurveName2012": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "ToneCurvePV2012": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Blue": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Blue",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Green": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Green",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "ToneCurvePV2012Red": {
+          "form": "element",
+          "shape": {
+            "tag": "{http://ns.adobe.com/camera-raw-settings/1.0/}ToneCurvePV2012Red",
+            "attributes": {},
+            "content": [
+              {
+                "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}Seq",
+                "attributes": {},
+                "content": [
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  },
+                  {
+                    "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}li",
+                    "attributes": {},
+                    "content": [
+                      "opaque-text"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "UUID": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Version": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "16.5"
+        },
+        "Vibrance": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "+15"
+        },
+        "WhiteBalance": {
+          "form": "attribute",
+          "shape": "opaque-text"
+        },
+        "Whites2012": {
+          "form": "attribute",
+          "shape": "decimal-text",
+          "example": "-10"
+        }
+      },
+      "non_crs_properties": [],
+      "envelope_shape": [
+        {
+          "tag": "{adobe:ns:meta/}xmpmeta",
+          "attributes": {
+            "{adobe:ns:meta/}xmptk": "opaque-text"
+          }
+        },
+        {
+          "tag": "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}RDF",
+          "attributes": {}
+        }
+      ],
+      "subject_attributes_shape": [
+        {
+          "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}about": "empty-text"
+        }
+      ],
+      "sdk_types": {}
+    }
+  }
+}

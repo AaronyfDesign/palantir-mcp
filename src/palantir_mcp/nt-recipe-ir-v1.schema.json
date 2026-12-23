@@ -1,0 +1,328 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://miril.local/schemas/nt-recipe-ir-v1.schema.json",
+  "title": "NT Canonical Recipe Intermediate Representation (v1)",
+  "description": "Cross-engine canonical photo develop recipe bridging Lightroom Classic / ACR, Nikon NX Studio (.nksc), and compatible RAW develop pipelines.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "pipeline_mode",
+    "semantic",
+    "fidelity_ledger"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "nt-recipe-ir-v1"
+    },
+    "pipeline_mode": {
+      "type": "string",
+      "enum": [
+        "nx_exact",
+        "acr_compat",
+        "hybrid_nikon_base"
+      ],
+      "description": "Target rendering branch: Branch A (NX-Exact display-referred), Branch B (ACR-Compat 32-bit float scene-referred), or Branch C (Nikon compiled DCP base + float scene-referred editing stack)."
+    },
+    "source_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "source_format": {
+          "type": "string",
+          "enum": ["raw", "jpg", "tiff", "dng"]
+        },
+        "camera_make": { "type": "string" },
+        "camera_model": { "type": "string" },
+        "origin_engine": {
+          "type": "string",
+          "enum": ["miril", "palantir_lr", "nx_studio", "nt_studio", "manual"]
+        },
+        "diagnosis_schema": { "type": "string" }
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "required": ["white_balance", "tone_linear"],
+      "additionalProperties": false,
+      "properties": {
+        "white_balance": {
+          "type": "object",
+          "required": ["mode"],
+          "additionalProperties": false,
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": ["as_shot", "camera_neutral", "cie_xy", "relative_rgb"]
+            },
+            "camera_neutral": {
+              "type": "array",
+              "items": { "type": "number", "exclusiveMinimum": 0 },
+              "minItems": 3,
+              "maxItems": 3,
+              "description": "DNG-normalized camera RGB neutral vector [R, G, B] anchored to G=1.0."
+            },
+            "cie_xy_dng": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0, "maximum": 1 },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "cct_k": {
+              "type": "number",
+              "minimum": 1500,
+              "maximum": 50000
+            },
+            "duv": {
+              "type": "number",
+              "minimum": -0.05,
+              "maximum": 0.05
+            },
+            "exposure_compensation_from_wb_ev": {
+              "type": "number",
+              "minimum": -3.0,
+              "maximum": 3.0,
+              "description": "Luminance shift log2(gG) carried over when source engine WB alters green gain (e.g. Nikon Z6 III low-K)."
+            },
+            "relative_temp_delta": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            },
+            "relative_tint_delta": {
+              "type": "number",
+              "minimum": -100,
+              "maximum": 100
+            }
+          }
+        },
+        "color_base": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "nikon_pc",
+                "nikon_np3",
+                "dcp_dual_illuminant",
+                "enhanced_xmp_profile",
+                "adobe_standard"
+              ]
+            },
+            "profile_id": { "type": "string" },
+            "dcp_sha256": { "type": "string" },
+            "hue_path_policy": {
+              "type": "string",
+              "enum": [
+                "acr_max_min_mid",
+                "c1_eventone_35_65",
+                "agx_abney_aware",
+                "nx_display_native"
+              ],
+              "default": "acr_max_min_mid"
+            }
+          }
+        },
+        "tone_linear": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exposure_ev": { "type": "number", "minimum": -5.0, "maximum": 5.0 },
+            "baseline_exposure_ev": { "type": "number", "minimum": -3.0, "maximum": 3.0 },
+            "contrast": { "type": "number", "minimum": -100, "maximum": 100 },
+            "whites": { "type": "number", "minimum": -100, "maximum": 100 },
+            "blacks": { "type": "number", "minimum": -100, "maximum": 100 },
+            "tone_curve_domain": {
+              "type": "string",
+              "enum": ["scene_prophoto_linear", "acr_pv2012_rgb_tone", "display_srgb_gamma"],
+              "default": "acr_pv2012_rgb_tone"
+            },
+            "curves": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "rgb": { "$ref": "#/$defs/toneCurvePoints" },
+                "red": { "$ref": "#/$defs/toneCurvePoints" },
+                "green": { "$ref": "#/$defs/toneCurvePoints" },
+                "blue": { "$ref": "#/$defs/toneCurvePoints" }
+              }
+            }
+          }
+        },
+        "spatial_tone": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "active_d_lighting": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mode": { "type": "string", "enum": ["off", "low", "normal", "high", "extra_high", "auto"] },
+                "strength": { "type": "integer", "minimum": 0, "maximum": 100 },
+                "export_policy": { "type": "string", "enum": ["parametric_approx", "bake_linear_dng"] }
+              }
+            },
+            "local_laplacian": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "highlights": { "type": "number", "minimum": -100, "maximum": 100 },
+                "shadows": { "type": "number", "minimum": -100, "maximum": 100 },
+                "clarity": { "type": "number", "minimum": -100, "maximum": 100 },
+                "texture": { "type": "number", "minimum": -100, "maximum": 100 },
+                "dehaze": { "type": "number", "minimum": -100, "maximum": 100 }
+              }
+            },
+            "nx_display_adjust": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "brightness": { "type": "integer", "minimum": -100, "maximum": 100 },
+                "saturation": { "type": "integer", "minimum": -100, "maximum": 100 },
+                "highlights": { "type": "integer", "minimum": 0, "maximum": 100 },
+                "shadows": { "type": "integer", "minimum": 0, "maximum": 100 },
+                "dehaze": { "type": "integer", "minimum": 0, "maximum": 9 }
+              }
+            }
+          }
+        },
+        "color_manifold": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "vibrance": { "type": "number", "minimum": -100, "maximum": 100 },
+            "saturation": { "type": "number", "minimum": -100, "maximum": 100 },
+            "calibration_primaries": {
+              "type": "object",
+              "additionalProperties": { "type": "number", "minimum": -100, "maximum": 100 }
+            },
+            "hsl_8band": {
+              "type": "object",
+              "additionalProperties": { "type": "number", "minimum": -100, "maximum": 100 }
+            },
+            "point_colors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["src_hue_deg", "src_sat", "src_lum", "hue_shift", "sat_shift", "lum_shift"],
+                "properties": {
+                  "src_hue_deg": { "type": "number", "minimum": 0, "maximum": 360 },
+                  "src_sat": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "src_lum": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "hue_shift": { "type": "number", "minimum": -1, "maximum": 1 },
+                  "sat_shift": { "type": "number", "minimum": -1, "maximum": 1 },
+                  "lum_shift": { "type": "number", "minimum": -1, "maximum": 1 },
+                  "range": { "type": "number", "minimum": 0, "maximum": 1 }
+                }
+              }
+            },
+            "color_grading_3way": {
+              "type": "object",
+              "additionalProperties": { "type": "number" }
+            }
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "crop_norm": {
+              "type": "array",
+              "items": { "type": "number", "minimum": 0, "maximum": 1 },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "angle_deg": { "type": "number", "minimum": -45, "maximum": 45 },
+            "orientation": { "type": "integer", "minimum": 1, "maximum": 8 }
+          }
+        },
+        "vcrt_output": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "target_gamut": {
+              "type": "string",
+              "enum": ["sRGB", "DisplayP3", "NikonAdobeRGB", "Rec2020"]
+            },
+            "viewing_surround": {
+              "type": "string",
+              "enum": ["bright_office", "dim_reference", "dark_cinema", "hdr_adaptive"]
+            },
+            "gamut_compression": {
+              "type": "string",
+              "enum": ["oklab_soft_knee", "aces2_rgc", "hard_clip_legacy"]
+            }
+          }
+        }
+      }
+    },
+    "layered_plan": {
+      "type": "object",
+      "description": "Optional dual-layer split for cross-photo style reuse.",
+      "additionalProperties": false,
+      "properties": {
+        "style_gene_id": { "type": "string" },
+        "style_gene_edits": { "type": "object" },
+        "image_adaptation_edits": { "type": "object" }
+      }
+    },
+    "passthrough": {
+      "type": "object",
+      "description": "Lossless preservation of untouched native host metadata/blocks for round-trip safety.",
+      "additionalProperties": false,
+      "properties": {
+        "nksc_raw_tlv_chunks": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "xmp_unknown_crs_tags": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      }
+    },
+    "fidelity_ledger": {
+      "type": "array",
+      "description": "Honest per-operator conversion fidelity audit trail.",
+      "items": {
+        "type": "object",
+        "required": ["op", "tier"],
+        "additionalProperties": false,
+        "properties": {
+          "op": { "type": "string" },
+          "tier": {
+            "type": "string",
+            "enum": [
+              "exact",
+              "compiled_dcp",
+              "parametric_approx",
+              "baked_linear_dng",
+              "unsupported_passthrough"
+            ]
+          },
+          "delta_e00_p95": { "type": "number", "minimum": 0 },
+          "surrogate": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "handoff_guide": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "$defs": {
+    "toneCurvePoints": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 64,
+      "items": {
+        "type": "array",
+        "minItems": 2,
+        "maxItems": 2,
+        "items": { "type": "number", "minimum": 0, "maximum": 255 }
+      }
+    }
+  }
+}

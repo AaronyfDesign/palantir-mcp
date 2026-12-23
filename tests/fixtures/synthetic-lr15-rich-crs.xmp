@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: selected structural shapes observed in LR 15.4.1 / ProcessVersion 15.4.
+     Hand-authored test data, NOT an SDK write -> Lightroom save -> XMP round trip.
+     Names/identifiers/values are artificial. No photo, catalog, user metadata or image.
+     This is not a complete Lightroom sidecar or evidence of SDK/XMP equivalence. -->
+<x:xmpmeta xmlns:x="adobe:ns:meta/">
+ <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+  <rdf:Description xmlns:crs="http://ns.adobe.com/camera-raw-settings/1.0/" rdf:about=""
+   crs:ProcessVersion="15.4" crs:WhiteBalance="Custom" crs:Temperature="5500" crs:Tint="+10"
+   crs:Exposure2012="+0.00" crs:Contrast2012="0" crs:Highlights2012="-2"
+   crs:Shadows2012="3" crs:Whites2012="0" crs:Blacks2012="0" crs:Clarity2012="5"
+   crs:Sharpness="40" crs:Vibrance="0" crs:Saturation="0" crs:Texture="0"
+   crs:ToneCurveName2012="Custom"
+   crs:PerspectiveUpright="0" crs:PerspectiveVertical="0" crs:PerspectiveHorizontal="0"
+   crs:PerspectiveRotate="0.0" crs:PerspectiveAspect="0" crs:PerspectiveScale="100"
+   crs:PerspectiveX="+0.00" crs:PerspectiveY="-0.00">
+   <crs:ToneCurvePV2012>
+    <rdf:Seq><rdf:li>0, 0</rdf:li><rdf:li>64, 48</rdf:li><rdf:li>255, 255</rdf:li></rdf:Seq>
+   </crs:ToneCurvePV2012>
+   <crs:ToneCurvePV2012Red>
+    <rdf:Seq><rdf:li>0, 0</rdf:li><rdf:li>96, 80</rdf:li><rdf:li>255, 255</rdf:li></rdf:Seq>
+   </crs:ToneCurvePV2012Red>
+   <crs:ToneCurvePV2012Green>
+    <rdf:Seq><rdf:li>0, 0</rdf:li><rdf:li>128, 136</rdf:li><rdf:li>255, 255</rdf:li></rdf:Seq>
+   </crs:ToneCurvePV2012Green>
+   <crs:ToneCurvePV2012Blue>
+    <rdf:Seq><rdf:li>0, 0</rdf:li><rdf:li>192, 208</rdf:li><rdf:li>255, 255</rdf:li></rdf:Seq>
+   </crs:ToneCurvePV2012Blue>
+   <crs:PointColors>
+    <rdf:Seq>
+     <rdf:li>-1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000, -1.000000</rdf:li>
+    </rdf:Seq>
+   </crs:PointColors>
+   <crs:ColorVariance>
+    <rdf:Seq><rdf:li>-50.000000</rdf:li></rdf:Seq>
+   </crs:ColorVariance>
+   <crs:Look>
+    <rdf:Description crs:Name="Synthetic look" crs:Amount="1" crs:UUID="synthetic-look-id"
+     crs:SupportsAmount="false" crs:SupportsMonochrome="false" crs:SupportsOutputReferred="false"
+     crs:Copyright="Synthetic test data">
+     <crs:Group>
+      <rdf:Alt><rdf:li xml:lang="x-default">Synthetic profiles</rdf:li></rdf:Alt>
+     </crs:Group>
+     <crs:Parameters>
+      <rdf:Description crs:Version="18.4" crs:ProcessVersion="15.4"
+       crs:ConvertToGrayscale="False" crs:CameraProfile="Synthetic profile"
+       crs:LookTable="synthetic-look-table-id">
+       <crs:ToneCurvePV2012>
+        <rdf:Seq><rdf:li>0, 0</rdf:li><rdf:li>32, 24</rdf:li><rdf:li>224, 232</rdf:li><rdf:li>255, 255</rdf:li></rdf:Seq>
+       </crs:ToneCurvePV2012>
+       <crs:ToneCurvePV2012Red>
+        <rdf:Seq><rdf:li>0, 0</rdf:li><rdf:li>255, 255</rdf:li></rdf:Seq>
+       </crs:ToneCurvePV2012Red>
+       <crs:ToneCurvePV2012Green>
+        <rdf:Seq><rdf:li>0, 0</rdf:li><rdf:li>255, 255</rdf:li></rdf:Seq>
+       </crs:ToneCurvePV2012Green>
+       <crs:ToneCurvePV2012Blue>
+        <rdf:Seq><rdf:li>0, 0</rdf:li><rdf:li>255, 255</rdf:li></rdf:Seq>
+       </crs:ToneCurvePV2012Blue>
+      </rdf:Description>
+     </crs:Parameters>
+    </rdf:Description>
+   </crs:Look>
+  </rdf:Description>
+ </rdf:RDF>
+</x:xmpmeta>

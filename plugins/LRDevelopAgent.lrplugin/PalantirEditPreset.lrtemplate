@@ -1,0 +1,15 @@
+s = {
+	id = "9A4F6B1E-8C2D-4E5A-9F70-70616C616E74",
+	internalName = "在 Palantír Studio 中编辑",
+	title = "在 Palantír Studio 中编辑",
+	type = "Export",
+	value = {
+		LR_exportServiceProvider = "com.aaronyf.lrdevelopagent",
+		LR_exportServiceProviderTitle = "Palantír Studio（独立暗房）",
+		LR_format = "ORIGINAL",
+		exportServiceProvider = "com.aaronyf.lrdevelopagent",
+		exportServiceProviderTitle = "Palantír Studio（独立暗房）",
+		format = "ORIGINAL",
+	},
+	version = 0,
+}

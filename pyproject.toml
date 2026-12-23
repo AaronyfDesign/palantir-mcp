@@ -1,0 +1,55 @@
+[project]
+name = "palantir-mcp"
+version = "0.1.0"
+description = "Open-source local non-destructive photo editing MCP server and multi-host bridges for Lightroom Classic, Adobe Photoshop, and Nikon NX Studio"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "defusedxml>=0.7.1,<1",
+    "mcp>=1.30.0,<2",
+    "pillow>=12.3,<13",
+    "numpy>=2,<3",
+    "jsonschema>=4.26,<5",
+    "anyio>=4.15.1,<5",
+    "pydantic>=2.14,<3",
+    "httpx>=0.28.1,<1",
+    "starlette>=1.10,<2",
+]
+
+[project.scripts]
+palantir-mcp = "palantir_mcp.server:main"
+palantir-bridge = "palantir_mcp.bridge:main"
+palantir-ps-bridge = "palantir_mcp.ps_bridge_server:main"
+palantir-nx-bridge = "palantir_mcp.nx_bridge_server:main"
+
+[tool.uv]
+environments = ["sys_platform == 'darwin' or sys_platform == 'win32' or sys_platform == 'linux'"]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/palantir_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "integration: real local fixtures and ExifTool",
+    "stdio: real MCP client/server subprocess",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9,<10",
+    "ruff>=0.14,<1",
+]

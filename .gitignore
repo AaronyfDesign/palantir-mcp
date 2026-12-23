@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+.DS_Store
+.env
+*.bak
+*.palantir.bak
+logs/
+plugins/LRDevelopAgent.lrplugin/bridge.log
+plugins/LRDevelopAgent.lrplugin/.run_sdk_probe

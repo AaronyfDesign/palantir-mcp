@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  python-and-uxp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install Python dependencies
+        run: uv sync
+      - name: Lint with ruff
+        run: uv run ruff check src tests
+      - name: Run Python offline test suite
+        run: uv run pytest -q -m "not integration"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run PalantirPS.uxp Node unit tests
+        run: node --test tests/test_ps_uxp.mjs
