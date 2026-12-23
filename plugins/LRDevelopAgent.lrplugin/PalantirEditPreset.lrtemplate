@@ -4,10 +4,10 @@ s = {
 	title = "在 Palantír Studio 中编辑",
 	type = "Export",
 	value = {
-		LR_exportServiceProvider = "com.aaronyf.lrdevelopagent",
+		LR_exportServiceProvider = "com.palantir.lrbridge",
 		LR_exportServiceProviderTitle = "Palantír Studio（独立暗房）",
 		LR_format = "ORIGINAL",
-		exportServiceProvider = "com.aaronyf.lrdevelopagent",
+		exportServiceProvider = "com.palantir.lrbridge",
 		exportServiceProviderTitle = "Palantír Studio（独立暗房）",
 		format = "ORIGINAL",
 	},
