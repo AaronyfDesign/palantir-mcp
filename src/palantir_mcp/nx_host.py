@@ -12,7 +12,14 @@ from dataclasses import dataclass
 from typing import Any
 
 from .nx_sidecar import (
+    ALL_NX_PARAMS,
+    RASTER_EXTENSIONS,
+    RAW_EXTENSIONS,
+    RAW_ONLY_PARAMS,
     NXSidecarError,
+    NXSidecarReadResult,
+    detect_file_format,
+    inspect_nx_sidecar,
     read_nx_sidecar,
     sidecar_path,
     write_nx_sidecar,
@@ -340,6 +347,7 @@ def project_nx_readonly_params(
 
 
 __all__ = [
+    "ALL_NX_PARAMS",
     "CONTRACT_SPEC",
     "CONTRACT_VERSION",
     "DEFAULT_NX_BRIDGE_PORT",
@@ -347,14 +355,20 @@ __all__ = [
     "HOST_ID",
     "NXParameter",
     "NXSidecarError",
+    "NXSidecarReadResult",
     "NX_GROUPS",
     "NX_PARAMETERS",
     "NX_PARAM_BOUNDS",
     "NX_PARAM_BY_NAME",
     "NX_PARAM_SPECS",
+    "RASTER_EXTENSIONS",
+    "RAW_EXTENSIONS",
+    "RAW_ONLY_PARAMS",
     "_dynamic_bounds",
     "_finite_number",
     "_nx_param_equal",
+    "detect_file_format",
+    "inspect_nx_sidecar",
     "project_nx_readonly_params",
     "read_nx_sidecar",
     "sidecar_path",
