@@ -526,6 +526,31 @@ def compute_local_image_stats(raw_or_b64: bytes | str) -> dict[str, Any]:
     }
 
 
+def compute_local_diagnosis(
+    raw_or_b64: bytes | str,
+    *,
+    max_edge: int = 1280,
+    include_skin: bool = False,
+    include_full_hist: bool = False,
+) -> dict[str, Any]:
+    """Compute local-only ``miril-diag-v1.2`` structured diagnosis strictly in memory."""
+    from .diagnostics import diagnose_image_bytes
+
+    try:
+        return diagnose_image_bytes(
+            raw_or_b64,
+            max_edge=max_edge,
+            include_skin=include_skin,
+            include_full_hist=include_full_hist,
+        )
+    except PrivacyGateError:
+        raise
+    except Exception as exc:
+        raise PrivacyGateError(
+            "sanitization_gate_rejected", "本地影像诊断提取失败：输入图像无法解码。"
+        ) from exc
+
+
 def assert_tier1_zero_image_fields(obj: Any, *, path: str = "$") -> None:
     """Recursively verify a Tier 1 outbound object contains zero image fields or data URIs."""
     if isinstance(obj, dict):

@@ -6,11 +6,20 @@ round-to-even, and Oklab continuity thresholds. Rec.709 here is NOT linear-light
 scene luminance.
 """
 
+import base64
+import binascii
+import math
+import re
+from io import BytesIO
 from typing import Any
 
 import numpy as np
 
+DIAGNOSIS_SCHEMA_VERSION = "miril-diag-v1.2"
+DEFAULT_DIAGNOSIS_MAX_EDGE = 1280
 MAX_ANALYSIS_PIXELS = 2048 * 2048
+
+_DATA_URI_PREFIX_RE = re.compile(r"^data:image/[a-zA-Z0-9.+-]+;base64,", re.IGNORECASE)
 
 
 def infer_shadow_cast(p_low: dict[str, float]) -> dict[str, Any]:
@@ -708,7 +717,9 @@ def compute_reference_delta(src: dict, ref: dict) -> dict:
         for ch in ("R", "G", "B")
     }
     return {
-        "reference_image": ref["image_meta"]["filename"],
+        "reference_image": ref["image_meta"].get(
+            "filename", ref["image_meta"].get("source", "memory")
+        ),
         "median_luma_delta_ref_minus_src": round(rt["median_luma"] - st["median_luma"], 2),
         "p02_black_floor_delta_ref_minus_src": round(
             rt["quantiles"]["p02"] - st["quantiles"]["p02"], 2
@@ -735,3 +746,117 @@ def compute_reference_delta(src: dict, ref: dict) -> dict:
             rt["quantiles"]["p02"] >= 14 or rt["quantiles"]["p98"] <= 228
         ),
     }
+
+
+def _decode_in_memory_image_bytes(image_input: bytes | str) -> bytes:
+    """Decode JPEG/PNG raw bytes or Base64 string strictly in memory."""
+    if isinstance(image_input, (bytes, bytearray)):
+        raw = bytes(image_input)
+        if not raw:
+            raise ValueError("empty image bytes")
+        return raw
+    if isinstance(image_input, str):
+        text = image_input.strip()
+        if not text:
+            raise ValueError("empty image base64 string")
+        text = _DATA_URI_PREFIX_RE.sub("", text, count=1)
+        try:
+            raw = base64.b64decode(text, validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise ValueError("invalid base64 image payload") from exc
+        if not raw:
+            raise ValueError("decoded image payload is empty")
+        return raw
+    raise TypeError("image_input must be bytes or base64 str")
+
+
+def diagnose_image_bytes(
+    image_input: bytes | str,
+    *,
+    max_edge: int = DEFAULT_DIAGNOSIS_MAX_EDGE,
+    include_skin: bool = False,
+    include_full_hist: bool = False,
+) -> dict[str, Any]:
+    """Pure in-memory, zero-disk-path entrypoint producing ``miril-diag-v1.2`` JSON.
+
+    Accepts JPEG/PNG raw ``bytes`` or a Base64 string (raw or ``data:image/...`` URI),
+    decodes to sRGB RGB8 strictly in memory without touching local paths or filenames,
+    runs :func:`analyze_rgb`, and attaches a compact normalized ``luminance_histogram_256``.
+    """
+    if type(max_edge) is not int or max_edge < 32:
+        raise ValueError("max_edge must be an integer >= 32")
+
+    raw = _decode_in_memory_image_bytes(image_input)
+
+    from PIL import Image, ImageCms, ImageOps
+
+    try:
+        with Image.open(BytesIO(raw)) as src:
+            src.load()
+            img = ImageOps.exif_transpose(src)
+            icc_bytes = img.info.get("icc_profile")
+            if img.mode not in ("RGB", "RGBA"):
+                img = img.convert("RGB")
+            if icc_bytes:
+                try:
+                    src_profile = ImageCms.ImageCmsProfile(BytesIO(icc_bytes))
+                    dst_profile = ImageCms.createProfile("sRGB")
+                    converted = ImageCms.profileToProfile(
+                        img,
+                        src_profile,
+                        dst_profile,
+                        renderingIntent=ImageCms.Intent.PERCEPTUAL,
+                        outputMode="RGB",
+                    )
+                    if converted is not None:
+                        img = converted
+                except Exception:
+                    img = img.convert("RGB")
+            elif img.mode != "RGB":
+                img = img.convert("RGB")
+
+            orig_w, orig_h = img.size
+            if orig_w <= 0 or orig_h <= 0:
+                raise ValueError("invalid image dimensions")
+
+            long_edge = max(orig_w, orig_h)
+            if long_edge > max_edge:
+                scale = max_edge / float(long_edge)
+                new_w = max(1, int(round(orig_w * scale)))
+                new_h = max(1, int(round(orig_h * scale)))
+                img = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
+
+            w, h = img.size
+            if w * h > MAX_ANALYSIS_PIXELS:
+                scale = math.sqrt(MAX_ANALYSIS_PIXELS / float(w * h))
+                new_w = max(1, int(w * scale))
+                new_h = max(1, int(h * scale))
+                img = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
+                w, h = img.size
+
+            arr = np.asarray(img, dtype=np.uint8)
+    except ValueError:
+        raise
+    except Exception as exc:
+        raise ValueError(f"failed to decode in-memory image: {exc}") from exc
+
+    meta = {
+        "source": "memory",
+        "orig_size": [int(orig_w), int(orig_h)],
+        "analyzed_size": [int(w), int(h)],
+        "color_space": "sRGB",
+    }
+    diag = analyze_rgb(
+        arr,
+        meta,
+        include_skin=include_skin,
+        include_full_hist=True,
+    )
+    luma_counts = diag["histograms_256"]["luma"]
+    total = float(sum(luma_counts)) if luma_counts else 1.0
+    if total <= 0.0:
+        total = 1.0
+    diag["luminance_histogram_256"] = [round(float(c) / total, 6) for c in luma_counts]
+    if not include_full_hist:
+        diag.pop("histograms_256", None)
+    return diag

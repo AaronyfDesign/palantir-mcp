@@ -260,6 +260,116 @@ def test_channel_ceiling_is_not_perceptual_glare(rgb, luma_glare):
     assert any("降明度 → 偏邻近色 → 最后减饱和" in a for a in result["diagnostic_alerts"])
 
 
+def _encode_array(arr: np.ndarray, fmt: str = "PNG") -> bytes:
+    from io import BytesIO
+
+    from PIL import Image
+
+    buf = BytesIO()
+    img = Image.fromarray(arr, mode="RGB")
+    if fmt.upper() == "JPEG":
+        img.save(buf, format="JPEG", quality=92)
+    else:
+        img.save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def test_diagnose_image_bytes_accepts_png_jpeg_base64_and_has_zero_disk_paths():
+    import base64
+
+    from palantir_mcp.privacy import PrivacyGateError, compute_local_diagnosis
+
+    arr = synthetic_cases()[0]
+    png_bytes = _encode_array(arr, "PNG")
+    jpg_bytes = _encode_array(arr, "JPEG")
+    png_b64 = base64.b64encode(png_bytes).decode("ascii")
+    data_uri = f"data:image/png;base64,{png_b64}"
+
+    from_png = diagnostics.diagnose_image_bytes(png_bytes)
+    from_b64 = diagnostics.diagnose_image_bytes(png_b64)
+    from_uri = diagnostics.diagnose_image_bytes(data_uri)
+    from_privacy = compute_local_diagnosis(png_b64)
+    from_jpg = diagnostics.diagnose_image_bytes(jpg_bytes)
+
+    assert from_png == from_b64 == from_uri == from_privacy
+    assert from_png["schema_version"] == diagnostics.DIAGNOSIS_SCHEMA_VERSION == "miril-diag-v1.2"
+    assert from_png["ok"] is True
+    assert from_png["image_meta"] == {
+        "source": "memory",
+        "orig_size": [arr.shape[1], arr.shape[0]],
+        "analyzed_size": [arr.shape[1], arr.shape[0]],
+        "color_space": "sRGB",
+    }
+    assert "filename" not in from_png["image_meta"]
+    assert "path" not in from_png["image_meta"]
+    assert "histograms_256" not in from_png  # compact default
+
+    hist = from_png["luminance_histogram_256"]
+    assert isinstance(hist, list) and len(hist) == 256
+    assert abs(sum(hist) - 1.0) < 1e-3
+
+    # Exact parity with analyze_rgb on lossless PNG
+    direct = diagnostics.analyze_rgb(arr, dict(from_png["image_meta"]), include_full_hist=False)
+    comparable = {k: v for k, v in from_png.items() if k != "luminance_histogram_256"}
+    assert comparable == direct
+
+    # Lossy JPEG produces consistent schema & close median luma
+    assert from_jpg["schema_version"] == "miril-diag-v1.2"
+    assert abs(
+        from_jpg["tone_profile"]["median_luma"] - from_png["tone_profile"]["median_luma"]
+    ) <= 2.0
+
+    # Downsampling respects max_edge strictly in memory
+    big = np.full((48, 64, 3), (120, 140, 160), dtype=np.uint8)
+    resized = diagnostics.diagnose_image_bytes(_encode_array(big, "PNG"), max_edge=32)
+    assert resized["image_meta"]["analyzed_size"] == [32, 24]
+    assert resized["image_meta"]["orig_size"] == [64, 48]
+
+    # Fail-closed on invalid inputs
+    for bad in (b"", "", "not-valid-base64!!!", b"not an image"):
+        with pytest.raises(ValueError):
+            diagnostics.diagnose_image_bytes(bad)
+        with pytest.raises(PrivacyGateError) as exc:
+            compute_local_diagnosis(bad)
+        assert exc.value.code == "sanitization_gate_rejected"
+
+
+def test_diagnose_image_bytes_anti_drift_numerical_baselines():
+    """Lock key miril-diag-v1.2 metrics on deterministic synthetic images to prevent drift."""
+    # 1. Neutral mid-gray: exact median 128, zero clipping, neutral shadow/highlight cast
+    mid = diagnostics.diagnose_image_bytes(_encode_array(solid((128, 128, 128), (32, 32))))
+    assert mid["tone_profile"]["median_luma"] == 128.0
+    assert mid["tone_profile"]["black_clip_le_2_ratio"] == 0.0
+    assert mid["tone_profile"]["white_clip_ge_253_ratio"] == 0.0
+    assert mid["channel_bias"]["shadow_left_end"]["inferred_cast"] == "neutral"
+    assert mid["channel_bias"]["highlight_right_end"]["inferred_cast"] == "neutral_white"
+    assert mid["oklab_continuity"]["srgb_boundary_chromatic_piling_ratio"] == 0.0
+    assert mid["luminance_histogram_256"][128] == 1.0
+
+    # 2. High-key clipped warm highlight + deep cool shadow split image
+    split = np.zeros((32, 32, 3), dtype=np.uint8)
+    split[:16, :, :] = (255, 255, 240)  # Rec.709 luma ~253.9 -> 50% highlight clip (>=253)
+    split[16:, :, :] = (0, 2, 12)  # Rec.709 luma ~2.3 -> rint 2 -> 50% shadow clip (<=2)
+    diag_split = diagnostics.diagnose_image_bytes(_encode_array(split))
+    assert diag_split["tone_profile"]["white_clip_ge_253_ratio"] == 0.5
+    assert diag_split["tone_profile"]["black_clip_le_2_ratio"] == 0.5
+    assert diag_split["channel_bias"]["shadow_left_end"]["inferred_cast"] in {
+        "cyan_blue",
+        "cyan",
+        "blue_cyan_green",
+    }
+    assert diag_split["channel_bias"]["highlight_right_end"]["inferred_cast"] in {
+        "amber_warm_yellow",
+        "warm_red_orange",
+    }
+
+    # 3. Saturated sRGB-boundary chromatic piling triggers Oklab continuity alert
+    sat = diagnostics.diagnose_image_bytes(_encode_array(solid((255, 0, 0), (32, 32))))
+    assert sat["oklab_continuity"]["srgb_boundary_chromatic_piling_ratio"] == 1.0
+    assert any("Oklab" in alert and "色域边界" in alert for alert in sat["diagnostic_alerts"])
+    json.dumps(sat, allow_nan=False)
+
+
 @pytest.mark.parametrize("count", [1, 2, 3, 4])
 def test_hard_clip_and_left_clip_alert_thresholds(count):
     arr = solid((128, 128, 128), (10, 20))
