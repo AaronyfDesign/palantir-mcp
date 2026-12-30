@@ -468,7 +468,7 @@ async def test_native_units_all_sixteen_forward_unchanged_and_name_byte_boundary
 
 
 @pytest.mark.anyio
-@pytest.mark.parametrize("mask_type", sorted(TYPES))
+@pytest.mark.parametrize("mask_type", sorted(masks.AI_TYPES))
 async def test_all_types_forward_without_inventing_host_support(
     settings, photos, bridge, mask_type,
 ):
@@ -726,9 +726,11 @@ async def test_ai_geometry_does_not_establish_interactive_type_support(
     settings, photos, bridge, kind,
 ):
     bridge.call.return_value = success("create", photos, mask_type=kind)
-    assert (await configured(settings, photos).call_tool(
-        "mask", arguments("create", photos, mask_type=kind),
-    )).isError
+    with pytest.raises(REJECTIONS):
+        await configured(settings, photos).call_tool(
+            "mask", arguments("create", photos, mask_type=kind),
+        )
+    bridge.call.assert_not_called()
 
 
 @pytest.mark.anyio

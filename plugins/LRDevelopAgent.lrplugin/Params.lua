@@ -433,7 +433,9 @@ function M.promptVocabulary()
         lines[#lines + 1] = item.name .. '：' .. item.label .. '；' .. rule .. '；仅当前值合法时可编辑。'
     end
     lines[#lines + 1] = 'profile_observations 的 CameraProfile/Look 只读，available 不等于可写或宿主已验证；'
-        .. 'unavailable 表示字段缺失，unknown 表示无法安全展示；不补虚构名字。Look 禁止写入、预设应用或整份 XMP reload。'
+        .. 'unavailable 表示字段缺失，unknown 表示无法安全展示；不补虚构名字。'
+        .. 'Look 禁止作为标量键写入 edits，亦禁止预设应用或整份 XMP reload'
+        .. '（在允许扩展操作时仅可通过顶层 profile 字段执行 profile_apply）。'
     lines[#lines + 1] = 'Temp/Tint 与 IncrementalTemperature/IncrementalTint 不可混合；白平衡变化时配对固定另一项并派生 WhiteBalance=Custom。'
     lines[#lines + 1] = '曲线限制是我方保守约束，非 LR 官方限制；曲线必须人工确认。'
         .. '当前/历史曲线只做严格 SDK/XMP 表示读取，不自动修复；只有目标曲线必须满足保守写入约束。'

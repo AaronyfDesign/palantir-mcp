@@ -1493,7 +1493,7 @@ async def test_p7b_stdio_preview_file_policy_and_photo_types(tmp_path, level):
     original_link.write_bytes(b"synthetic hardlink source")
     hardlink = env.root / "hardlink.NEF"
     hardlink.hardlink_to(original_link)
-    unsupported = env.root / "unsupported.png"
+    unsupported = env.root / "unsupported.gif"
     unsupported.write_bytes(b"not PHOTO_TYPES")
     before = p7a_tree_snapshot(env.root), p7a_tree_snapshot(env.outside.parent)
     with p7b_bridge(env, level, (env.root,)) as runtime:

@@ -70,7 +70,7 @@ def validate_spec(action, params, mask) -> None:
     key = "type" if action == "mask_create" else "correction_id"
     require(key in mask and mask.keys() <= {key, "name"}, "invalid_job")
     require("name" not in mask or _text(mask["name"], 128), "invalid_job")
-    require((isinstance(mask[key], str) and mask[key] in MASK_TYPES) if key == "type"
+    require((isinstance(mask[key], str) and mask[key] in AI_TYPES) if key == "type"
             else _text(mask[key], 4096), "invalid_job")
     require(isinstance(params, dict) and bool(params)
             and all(k in LOCAL_PARAMS and finite(v) for k, v in params.items()), "invalid_params")

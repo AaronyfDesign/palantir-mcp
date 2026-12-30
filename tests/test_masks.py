@@ -162,7 +162,7 @@ def test_native_local_fact_table_matches_lua_python_order_and_targets():
         assert row[3], f"missing T7 status for {key}"
 
 
-@pytest.mark.parametrize("kind", masks.MASK_TYPES)
+@pytest.mark.parametrize("kind", masks.AI_TYPES)
 @pytest.mark.parametrize("value", [0, -.0012345, 123456789.123, 2**53 + 1,
                                    10**300, 1e100, -1e100, -1.7976931348623157e308])
 def test_independent_native_units_have_no_invented_range_or_step(kind, value):

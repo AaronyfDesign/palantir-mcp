@@ -578,26 +578,58 @@ def assert_tier1_zero_image_fields(obj: Any, *, path: str = "$") -> None:
             )
 
 
+def _expand_path_needles(
+    forbidden_paths: tuple[str, ...] | list[str],
+) -> tuple[str, ...]:
+    """Expand forbidden local paths with both '/' and '\\' separator variants."""
+    variants: set[str] = set()
+    for p in forbidden_paths:
+        if not isinstance(p, str) or len(p) < 4:
+            continue
+        variants.add(p)
+        fwd = p.replace("\\", "/")
+        bwd = p.replace("/", "\\")
+        if len(fwd) >= 4:
+            variants.add(fwd)
+        if len(bwd) >= 4:
+            variants.add(bwd)
+    return tuple(variants)
+
+
 def assert_no_local_path_leak(
     obj: Any,
     forbidden_paths: tuple[str, ...] | list[str],
     *,
     path: str = "$",
 ) -> None:
-    """Verify none of the registered raw local file paths appear in an outbound payload."""
-    needles = tuple(p for p in forbidden_paths if isinstance(p, str) and len(p) >= 4)
+    """Verify none of the registered raw local file paths appear in an outbound payload.
+
+    Scans both dict keys and values, and normalizes '/' vs '\\' path separators bidirectionally.
+    """
+    needles = _expand_path_needles(forbidden_paths)
     if not needles:
         return
-    if isinstance(obj, dict):
-        for k, v in obj.items():
-            assert_no_local_path_leak(v, needles, path=f"{path}.{k}")
-    elif isinstance(obj, (list, tuple)):
-        for idx, item in enumerate(obj):
-            assert_no_local_path_leak(item, needles, path=f"{path}[{idx}]")
-    elif isinstance(obj, str):
+
+    def _check_str(value: str, loc: str) -> None:
+        normalized_fwd = value.replace("\\", "/")
+        normalized_bwd = value.replace("/", "\\")
         for needle in needles:
-            if needle in obj:
+            if needle in value or needle in normalized_fwd or needle in normalized_bwd:
                 raise PrivacyGateError(
                     "path_leak_detected",
-                    f"外发负载在 {path} 泄露了本地原始文件路径，已强制拦截。",
+                    f"外发负载在 {loc} 泄露了本地原始文件路径，已强制拦截。",
                 )
+
+    def _walk(node: Any, loc: str) -> None:
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if isinstance(k, str):
+                    _check_str(k, f"{loc}.<key:{k}>")
+                _walk(v, f"{loc}.{k}")
+        elif isinstance(node, (list, tuple)):
+            for idx, item in enumerate(node):
+                _walk(item, f"{loc}[{idx}]")
+        elif isinstance(node, str):
+            _check_str(node, loc)
+
+    _walk(obj, path)

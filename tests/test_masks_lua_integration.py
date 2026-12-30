@@ -401,17 +401,17 @@ async def test_missing_sdk_reports_unsupported_without_any_mutation(integration,
 
 
 @pytest.mark.parametrize("integration", CASES, indirect=True)
-@pytest.mark.parametrize("case", ["radial", "readback-clamp"])
+@pytest.mark.parametrize("case", ["geometry-pending", "readback-clamp"])
 async def test_geometry_pending_and_readback_clamp_are_durable_failures(integration, case):
     runtime = integration
-    code = "mask_geometry_pending" if case == "radial" else "mask_readback_mismatch"
+    code = "mask_geometry_pending" if case == "geometry-pending" else "mask_readback_mismatch"
     with anyio.fail_after(runtime.remaining()):
         async with create_connected_server_and_client_session(runtime.mcp) as session:
             await configure(runtime, session, case)
             inspected = await mask(session, runtime, "inspect")
             before = initial_snapshot(inspected, runtime)
             args = {"request_id": "failed-create", "expected_token": before["expected_token"],
-                    "mask_type": "radial" if case == "radial" else "subject",
+                    "mask_type": "subject",
                     "params": {"LocalExposure2012": .375}}
             started = time.monotonic()
             rejected = await mask(session, runtime, "create", code=code, **args)
@@ -424,7 +424,7 @@ async def test_geometry_pending_and_readback_clamp_are_durable_failures(integrat
             assert await mask(session, runtime, "result", code=code,
                               request_id=rejected["request_id"]) == rejected
             assert durable_jobs(runtime) == disk
-        attach_count = 0 if case == "radial" else 1
+        attach_count = 0 if case == "geometry-pending" else 1
         observed = assert_safe(runtime, creates=1, attaches=attach_count, prepares=1, copies=1)
         operations = [("createNewMask", args["mask_type"])]
         if attach_count:
@@ -432,7 +432,7 @@ async def test_geometry_pending_and_readback_clamp_are_durable_failures(integrat
         actual, posts = assert_trace(runtime, observed, rejected, "mask_create", before, operations)
         assert len(claims(runtime)) == 2
         assert rejected["mask"]["panel_verified"] is rejected["mask"]["coverage_verified"] is False
-        if case == "radial":
+        if case == "geometry-pending":
             assert elapsed < 5, "15s geometry budget must use fixture time, not a real slow test"
             # Epoch-sized doubles accumulate a few microseconds over 300 * .05;
             # also assert the actual bounded sleeps instead of rounding the clock.
@@ -440,7 +440,7 @@ async def test_geometry_pending_and_readback_clamp_are_durable_failures(integrat
             sleeps = [s for s in observed["sleeps"]
                       if actual[0]["seq"] < s["seq"] < posts[0]["seq"]]
             assert len(sleeps) == 300 and all(s["seconds"] == .05 for s in sleeps)
-            assert actual[0]["kind"] == "radialGradient" and "subtype" not in actual[0]
+            assert actual[0]["kind"] == "aiSelection" and actual[0]["subtype"] == "subject"
             assert actual[0]["argument_count"] == 2
             assert observed["current"]["settings"] == before["settings"]
             assert observed["mask"]["events"] == [] and observed["mask"]["gates"] == []

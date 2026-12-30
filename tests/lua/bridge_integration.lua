@@ -25,7 +25,7 @@ if snapshotProbeCase then
 end
 if maskCase then
     assert(({delayed=true, ['missing-create']=true, ['missing-attach']=true,
-        ['missing-read']=true, radial=true, ['readback-clamp']=true})[maskCase], 'unknown mask fixture')
+        ['missing-read']=true, radial=true, ['geometry-pending']=true, ['readback-clamp']=true})[maskCase], 'unknown mask fixture')
     assert(not workflowCase and not os.getenv('PALANTIR_INTEGRATION_SIDECAR'), 'mixed SDK fixtures')
 end
 local GROUPS = 'MaskGroupBasedCorrections'
@@ -497,7 +497,7 @@ if maskCase then
             w.sets[#w.sets + 1] = {seq=seq(), time=w.time, operation='createNewMask',
                 key=subtype or 'radial', kind=kind, subtype=subtype,
                 photo_id=w.current.localIdentifier, is_virtual_copy=true, argument_count=select('#', ...)}
-            if kind == 'aiSelection' then
+            if kind == 'aiSelection' and maskCase ~= 'geometry-pending' then
                 w.inference = {photo=w.current, id='inference-' .. w.maskCreates, stage=0, started=w.time}
             end
             -- Interactive radial selection opens a tool only; no group or geometry

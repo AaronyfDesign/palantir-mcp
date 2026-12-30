@@ -231,7 +231,7 @@ def cleanup_endpoint_file(state_dir: Path, *, epoch: str) -> None:
 PHOTO_TYPES = {
     ".nef", ".nrw", ".cr3", ".cr2", ".arw", ".raf", ".dng",
     ".rw2", ".orf", ".pef", ".srw", ".3fr", ".fff", ".iiq", ".rwl",
-    ".jpg", ".jpeg", ".tif", ".tiff",
+    ".jpg", ".jpeg", ".png", ".tif", ".tiff",
 }
 REQUEST_ID = re.compile(r"[a-zA-Z0-9_-]{1,80}\Z")
 SDK_NAMES = {p.name: p.sdk or p.name for p in ALL_PARAMETERS}

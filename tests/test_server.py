@@ -1485,7 +1485,7 @@ async def test_p7a_new_target_path_never_widens_legacy_xmp_actions(settings, mon
 
 
 # P7b uses independent, synthetic protocol payloads, never real LR/fixture data.
-P7B_PHOTO_SUFFIXES = (".nef", ".CR3", ".jpg", ".JPEG", ".dng", ".tif", ".TIFF")
+P7B_PHOTO_SUFFIXES = (".nef", ".CR3", ".jpg", ".JPEG", ".png", ".dng", ".tif", ".TIFF")
 P7B_INSTANCE = "p7b-offline-worker"
 
 
@@ -1750,7 +1750,7 @@ async def test_p7b_preview_summary_defaults_bounds_and_image_content(
 
 @pytest.mark.anyio
 @pytest.mark.parametrize("case", ["no-roots", "outside", "relative", "missing", "directory",
-                                  "xmp", "png", "symlink", "ancestor-symlink", "hardlink",
+                                  "xmp", "gif", "symlink", "ancestor-symlink", "hardlink",
                                   "hardlink-source"])
 async def test_p7b_preview_path_policy_before_bridge(settings, tmp_path, case, p7b_offline):
     env = p7b_photos(tmp_path)
@@ -1765,8 +1765,8 @@ async def test_p7b_preview_path_policy_before_bridge(settings, tmp_path, case, p
         path.hardlink_to(env.photo)
         if case == "hardlink-source":
             path = env.photo
-    elif case == "png":
-        path = env.root / "unsupported.png"
+    elif case == "gif":
+        path = env.root / "unsupported.gif"
         path.write_bytes(b"not a supported photo")
     else:
         path = {"no-roots": env.photo, "outside": env.outside, "relative": "relative.NEF",
