@@ -591,14 +591,42 @@ class NXSidecarSession:
             except NXSidecarError as exc:
                 _fail(str(exc), code="invalid_sidecar")
 
-            # Mandatory post-write readback verification (fail-closed).
+            backup_path = write_res.get("backup_path")
+            raw_applied = write_res.get("applied_params")
+            skipped_params = dict(write_res.get("skipped_params") or {})
+            if isinstance(raw_applied, list):
+                expected_applied = {
+                    k: cleaned[k] for k in raw_applied if k in cleaned
+                }
+            else:
+                expected_applied = dict(cleaned)
+
+            def _rollback_from_backup() -> bool:
+                if not isinstance(backup_path, str) or not backup_path:
+                    return False
+                bak = Path(backup_path)
+                if not bak.is_file():
+                    return False
+                tmp = nksc.with_name(f".{nksc.name}.{secrets.token_hex(4)}.rollback.tmp")
+                try:
+                    tmp.write_bytes(bak.read_bytes())
+                    os.replace(tmp, nksc)
+                    return True
+                except OSError:
+                    return False
+                finally:
+                    tmp.unlink(missing_ok=True)
+
+            # Mandatory post-write readback verification (fail-closed with atomic rollback).
             try:
                 readback_params, _ = read_nx_sidecar(photo_key)
             except NXSidecarError as exc:
-                _fail(f"写后回读校验失败：{exc}", code="readback_mismatch")
+                rolled_back = _rollback_from_backup()
+                suffix = "（已自动回滚至备份）" if rolled_back else ""
+                _fail(f"写后回读校验失败{suffix}：{exc}", code="readback_mismatch")
 
             mismatches: dict[str, dict[str, Any]] = {}
-            for k, expected_v in cleaned.items():
+            for k, expected_v in expected_applied.items():
                 actual_v = readback_params.get(k)
                 if (
                     actual_v is None
@@ -606,8 +634,10 @@ class NXSidecarSession:
                 ):
                     mismatches[k] = {"expected": expected_v, "actual": actual_v}
             if mismatches:
+                rolled_back = _rollback_from_backup()
+                suffix = "（已自动回滚至备份）" if rolled_back else ""
                 _fail(
-                    f".nksc 写后回读不一致：{json.dumps(mismatches, ensure_ascii=False)}",
+                    f".nksc 写后回读不一致{suffix}：{json.dumps(mismatches, ensure_ascii=False)}",
                     code="readback_mismatch",
                 )
 
@@ -621,12 +651,14 @@ class NXSidecarSession:
                 "path": str(photo),
                 "sidecar_path": str(nksc),
                 "changed": bool(write_res.get("changed")),
-                "backup_path": write_res.get("backup_path"),
+                "backup_path": backup_path,
                 "before_sha256": before_sha,
                 "after_sha256": after_sha,
                 "readback_verified": True,
                 "replayed": False,
                 "params": readback_params,
+                "applied_params": list(expected_applied.keys()),
+                "skipped_params": skipped_params,
                 "requires_nx_reload": bool(write_res.get("requires_nx_reload", False)),
             }
             self._journal[request_id] = {

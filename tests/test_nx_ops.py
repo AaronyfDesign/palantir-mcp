@@ -246,7 +246,8 @@ def test_nx_sidecar_readback_mismatch_fails_closed(tmp_path: Path, monkeypatch):
     root.mkdir()
     photo = root / "DSC_2001.NEF"
     photo.write_bytes(b"fake")
-    _make_sample_nksc(photo)
+    nksc = _make_sample_nksc(photo)
+    original_bytes = nksc.read_bytes()
 
     session = nx_ops.NXSidecarSession(tmp_path / "logs")
     snap = session.snapshot_sidecar(str(photo), allow_roots=(root,), issue_token=True)
@@ -269,6 +270,62 @@ def test_nx_sidecar_readback_mismatch_fails_closed(tmp_path: Path, monkeypatch):
             allow_roots=(root,),
         )
     assert exc.value.code == "readback_mismatch"
+    assert "已自动回滚至备份" in str(exc.value)
+    # File on disk must be restored to pre-write bytes
+    assert nksc.read_bytes() == original_bytes
+
+
+def test_nx_sidecar_readback_error_rolls_back_to_backup(tmp_path: Path, monkeypatch):
+    root = tmp_path / "photos"
+    root.mkdir()
+    photo = root / "DSC_2002.NEF"
+    photo.write_bytes(b"fake")
+    nksc = _make_sample_nksc(photo)
+    original_bytes = nksc.read_bytes()
+
+    session = nx_ops.NXSidecarSession(tmp_path / "logs")
+    snap = session.snapshot_sidecar(str(photo), allow_roots=(root,), issue_token=True)
+
+    def _broken_read(p: Path):
+        raise nx_ops.NXSidecarError("corrupted xml")
+
+    monkeypatch.setattr(nx_ops, "read_nx_sidecar", _broken_read)
+    with pytest.raises(nx_ops.NXOpsValidationError) as exc:
+        session.apply_sidecar(
+            str(photo),
+            request_id="nx-req-broken-readback",
+            expected_token=snap["expected_token"],
+            params={"Exposure": 0.5},
+            allow_roots=(root,),
+        )
+    assert exc.value.code == "readback_mismatch"
+    assert "已自动回滚至备份" in str(exc.value)
+    assert nksc.read_bytes() == original_bytes
+
+
+def test_nx_sidecar_apply_skips_raster_raw_only_without_false_readback_mismatch(tmp_path: Path):
+    root = tmp_path / "photos"
+    root.mkdir()
+    photo = root / "DSC_2003.JPG"
+    photo.write_bytes(b"fake-jpg")
+    _make_sample_nksc(photo)
+
+    session = nx_ops.NXSidecarSession(tmp_path / "logs")
+    snap = session.snapshot_sidecar(str(photo), allow_roots=(root,), issue_token=True)
+
+    # Exposure is RAW-only and skipped on JPG; Contrast is supported and applied.
+    res = session.apply_sidecar(
+        str(photo),
+        request_id="nx-req-raster-partial",
+        expected_token=snap["expected_token"],
+        params={"Exposure": 0.5, "Contrast": 22},
+        allow_roots=(root,),
+    )
+    assert res["ok"] is True
+    assert res["readback_verified"] is True
+    assert res["applied_params"] == ["Contrast"]
+    assert "Exposure" in res["skipped_params"]
+    assert res["params"]["Contrast"] == 22.0
 
 
 def test_nx_bridge_core_idempotent_replay_and_result_lookup(tmp_path: Path):
